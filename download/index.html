@@ -6,7 +6,7 @@
 <meta property="og:title" content="Download — Physis"/>
 <meta property="og:description" content="Download Physis Computer."/>
 <meta property="og:type" content="website"/>
-<meta property="og:url" content="https://ilpez00.github.io/physis-site/"/>
+<meta property="og:url" content="https://ilpez00.github.io/physis-site/download/"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/physis-site/assets/tokens.css"/>
@@ -51,23 +51,26 @@
   </div>
 </div>
 <main id="main"><section class="wrap">
-    <p class="eyebrow">Download</p><h1 style="font-size:var(--step-3)">Physis Computer v1.11.4</h1>
-    <p class="dim" style="max-width:64ch;margin-top:var(--s-4)">Released 26 December 2026. Free binary distribution; the engine source is the commercial product. Offline by default: no account, no network, no model.</p>
-    <div class="grid cols-2" style="margin-top:var(--s-6)">
-      <div class="card"><h3 style="font-size:var(--step-1)">Linux x86_64</h3><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-linux-x86_64.tar.gz" rel="noopener">Download</a></p><p class="dim mono" style="margin-top:.8rem;font-size:.7rem;word-break:break-all">sha256 14c98c56a4359e4681d232a46c84a6bd5c83c00b840538d0a35c126dfbe2fe96</p></div><div class="card"><h3 style="font-size:var(--step-1)">Windows x86_64</h3><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-windows-x86_64.zip" rel="noopener">Download</a></p><p class="dim mono" style="margin-top:.8rem;font-size:.7rem;word-break:break-all">sha256 3a452dc02917c4ae87dbd68dd5cf44ca9ac94c831785e444c97bb6c6249c7395</p></div>
-    </div>
-    <h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Install</h2>
-    <div class="card" style="margin-top:var(--s-4)"><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">tar -xzf physis-1.11.4-linux-x86_64.tar.gz &amp;&amp; cd physis-1.11.4-linux-x86_64</code><button class="badge" data-copy="tar -xzf physis-1.11.4-linux-x86_64.tar.gz &amp;&amp; cd physis-1.11.4-linux-x86_64" style="cursor:pointer">copy</button></div><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">sha256sum -c SHA256SUMS.txt</code><button class="badge" data-copy="sha256sum -c SHA256SUMS.txt" style="cursor:pointer">copy</button></div><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">./install.sh            # → ~/.local/bin (or: ./install.sh /usr/local/bin)</code><button class="badge" data-copy="./install.sh            # → ~/.local/bin (or: ./install.sh /usr/local/bin)" style="cursor:pointer">copy</button></div><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">physis demo             # 7 stages: observe → act → re-observe → verify</code><button class="badge" data-copy="physis demo             # 7 stages: observe → act → re-observe → verify" style="cursor:pointer">copy</button></div></div>
-    <h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Agent setup (MCP)</h2>
-    <div class="card" style="margin-top:var(--s-4)"><pre class="mono" style="margin:0;white-space:pre-wrap;font-size:.8rem;color:var(--fg)">{ &quot;mcpServers&quot;: { &quot;physis&quot;: { &quot;command&quot;: &quot;/abs/path/to/physis&quot;, &quot;args&quot;: [&quot;serve&quot;, &quot;--stdio&quot;, &quot;--path&quot;, &quot;/abs/path/to/world&quot;] } } }</pre><div style="margin-top:.8rem"><button class="badge" data-copy="{ &quot;mcpServers&quot;: { &quot;physis&quot;: { &quot;command&quot;: &quot;/abs/path/to/physis&quot;, &quot;args&quot;: [&quot;serve&quot;, &quot;--stdio&quot;, &quot;--path&quot;, &quot;/abs/path/to/world&quot;] } } }" style="cursor:pointer">copy</button></div></div>
-    <h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Requirements &amp; limits</h2>
-    <ul class="dim" style="margin-top:var(--s-4);display:grid;gap:.5rem"><li>Linux x86_64 or Windows x86_64 (64-bit)</li><li>No macOS, no ARM in this release</li><li>Windows build unsigned; terminal tab refuses (no PTY)</li><li>Offline: no account, no network, no model</li></ul>
-    <div class="note warn" style="margin-top:var(--s-5)"><strong>Qualification.</strong> Guarded CI 21/21 PASS · desktop pixel gate 9/9 · security smoke PASS. GitHub Actions did not run (billing block). Full native Windows interaction unverified. The D0 cost gate remains failed — no token savings are claimed.</div>
-    <div class="note" style="margin-top:var(--s-4)"><strong>Commercial.</strong> Physis Context MCP is a separate licensed product (12 read-only tools for coding agents). No pricing is published on this page; see <a class="g" href="mailto:gio@praxisweb.xyz">contact</a>.</div>
-  </section></main>
+<p class="eyebrow">Download</p><h1 style="font-size:var(--step-3)">Physis Computer v1.11.6</h1>
+<p class="dim" style="max-width:64ch;margin-top:var(--s-4)">Latest public binary release, 28 December 2026. Free binary distribution; local deterministic operation does not require an account, network or model. Networking and language models are optional.</p>
+<div class="grid cols-2" style="margin-top:var(--s-6)">
+<div class="card"><h2 style="font-size:var(--step-1)">Linux x86_64</h2><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-linux-x86_64.tar.gz">Download Linux</a></p><p class="dim" style="margin-top:.8rem">Extract the archive, verify the bundled checksums and install. The archive has no corpus or graphical shortcut installer.</p></div>
+<div class="card"><h2 style="font-size:var(--step-1)">Windows x86_64</h2><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-windows-x86_64.zip">Download Windows</a></p><p class="dim" style="margin-top:.8rem">Executables only. Extract and run <code>bin-windows\physis-gui.exe</code>. Native Windows desktop operation remains unverified. For the installer and corpus, use the <a class="g" href="https://github.com/ilPez00/physis-computer/tree/v1.11.6">tagged distribution tree</a>.</p></div>
+</div>
+<h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Linux quickstart</h2>
+<p class="dim" style="margin-top:.8rem">From the extracted archive directory:</p>
+<div class="card" style="margin-top:var(--s-4)"><pre class="mono" style="white-space:pre-wrap">sha256sum --strict -c SHA256SUMS.txt
+bash install.sh
+"$HOME/.local/bin/physis" --version</pre>
+<button class="badge" data-copy="sha256sum --strict -c SHA256SUMS.txt&#10;bash install.sh&#10;&quot;$HOME/.local/bin/physis&quot; --version">Copy commands</button></div>
+<p class="dim" style="margin-top:var(--s-4)">Open a world with <code>physis-gui --path /path/to/project</code>. See the <a class="g" href="https://github.com/ilPez00/physis-computer/blob/v1.11.6/QUICKSTART.md">version-pinned quickstart</a> for agent configuration, demo corpus and rollback instructions.</p>
+<h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Release evidence</h2>
+<p class="dim" style="margin-top:var(--s-4)"><a class="g" href="https://github.com/ilPez00/physis-computer/releases/tag/v1.11.6">Release notes, assets and checksums</a>. Development-branch features such as Atlas v2, Aphrodite and Continuum are not claimed to be included in this archive. The D0 general token-cost gate remains failed.</p>
+<p style="margin-top:var(--s-4)"><a class="btn ghost" href="https://github.com/ilPez00/physis-computer/releases/tag/v1.11.4">Previous release v1.11.4</a> <a class="btn ghost" href="/physis-site/products/">Explore products</a></p>
+</section></main>
 <button class="minimap" data-minimap aria-label="Site graph minimap">◆ site graph<span></span></button>
 <footer class="site"><div class="wrap row">
-  <span>Physis — a computer for typed worlds. <span class="dim">v1.11.4 · 26 December 2026.</span></span>
+  <span>Physis — a computer for typed worlds. <span class="dim">v1.11.6 · 28 December 2026.</span></span>
   <span><a class="g" href="https://github.com/ilPez00/physis-computer" rel="noopener">physis-computer</a> · <a class="g" href="/physis-site/docs/">docs</a> · <a class="g" href="/physis-site/download/">download</a></span>
 </div></footer>
 <div class="cp" data-cp aria-hidden="true"><div class="box" role="dialog" aria-label="Command palette">
