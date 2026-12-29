@@ -1,0 +1,2580 @@
+{
+  "generated": "2026-12-29T21:18:35.923Z",
+  "version": "1.11.4",
+  "nodes": [
+    {
+      "id": "release:computer-1.11.4",
+      "type": "Release",
+      "title": "Physis Computer v1.11.4",
+      "slug": "release/computer-1-11-4",
+      "status": "verified",
+      "summary": "Public binary distribution, 26 Dec 2026. Source pin d1aefee66, tag v1.11.4.",
+      "description": "Nine binaries built from the qualified source pin. Guarded CI 21/21 PASS; desktop pixel gate 9/9; security smoke PASS. GitHub Actions did not run (account billing block). Full native Windows interaction remains unverified. The D0 cost gate remains failed, so no token savings are claimed.",
+      "sources": [
+        "readme",
+        "releases"
+      ],
+      "docs": [
+        "config",
+        "quickstart",
+        "requirements",
+        "changelog"
+      ],
+      "limits": [
+        "Linux x86_64 and Windows x86_64 only — no macOS, no ARM",
+        "Windows build unsigned; terminal tab refuses (no PTY)",
+        "GitHub Actions did not start (billing block)",
+        "D0 cost gate failed — no token savings claimed"
+      ]
+    },
+    {
+      "id": "release:computer-1.11.6",
+      "type": "Release",
+      "title": "Physis Computer v1.11.6",
+      "slug": "release/computer-1-11-6",
+      "status": "verified",
+      "summary": "Latest public release, 28 Dec 2026. Prometheus branch 46 commits ahead of main. Atlas v2, Aphrodite, Continuum, SDK extraction.",
+      "description": "42 native GUI journeys PASS, 23 guarded CI steps, 71 Pantheon matrix PASS, 232 MCP tools advertised. Atlas v2: 13,792 entities, 28,226 observations, 14,434 relations. Aphrodite browser interface with screenshots. Continuum semantic navigation with radial focus and animated transitions. SDK: 23 crates, 4 language bindings (Rust, Python, TypeScript, C).",
+      "sources": [
+        "readme",
+        "releases"
+      ],
+      "docs": [
+        "config",
+        "quickstart",
+        "requirements",
+        "changelog"
+      ],
+      "limits": [
+        "Prometheus branch not yet merged to main",
+        "Atlas browser search gaps remain",
+        "Hermes integration 14 failures",
+        "Globe projection limited to 1,000 items"
+      ]
+    },
+    {
+      "id": "release:version-skew",
+      "type": "Evidence",
+      "title": "Version skew: source ahead of distribution",
+      "slug": "evidence/version-skew",
+      "status": "repo",
+      "summary": "The distribution is v1.11.4; the source README reportedly reports v1.11.5. Prometheus branch is 46 commits ahead.",
+      "description": "Publish v1.11.4 as the downloadable truth. Label the source as ahead and unreleased until a tagged distribution catches up. Prometheus branch contains substantial new functionality (Atlas v2, Aphrodite, Continuum) not yet in the release.",
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Do not publish v1.11.5 as a download",
+        "Prometheus not yet merged"
+      ]
+    },
+    {
+      "id": "evidence:qualification",
+      "type": "Evidence",
+      "title": "What is and is not qualified",
+      "slug": "evidence/qualification",
+      "status": "verified",
+      "summary": "Guarded CI 21/21, desktop pixel gate 9/9, security smoke PASS — and the honest gaps.",
+      "description": "Guarded local CI passed 21/21. The desktop pixel gate passed 9/9 on the installed candidate. A non-loopback bind without actors is refused; a classified world without actors is refused; the token ladder returns 401/401/200 live. Per-surface acceptance journeys are tracked upstream and are currently NOT_RUN per screen — presence is not certified parity.",
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Per-screen acceptance journeys NOT_RUN — presence is not parity",
+        "Full native Windows interaction unverified"
+      ]
+    },
+    {
+      "id": "evidence:limits",
+      "type": "Evidence",
+      "title": "Stated limits",
+      "slug": "evidence/limits",
+      "status": "verified",
+      "summary": "Lexical embedder, conservative callers, no model in the binary, tok is not a bill.",
+      "description": "The offline embedder is lexical, not semantic — it reports semantic:false on every compile; a semantic leg exists behind a feature flag and is off by default. Caller resolution withholds method dispatch, instance calls, imported-package calls and Rust macros rather than guessing. No model ships in the binary. tok is the engine’s heuristic content unit, not model tokens and not a bill.",
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "semantic:false by default",
+        "Zero callers never proves safety",
+        "No token-savings claim"
+      ]
+    },
+    {
+      "id": "cap:world-model",
+      "type": "Capability",
+      "title": "Typed world model",
+      "slug": "capability/world-model",
+      "status": "implemented",
+      "summary": "One typed representation of objects, relationships, rules, evidence and change.",
+      "description": "Physis observes files, symbols and structural relations into a typed world: entities, relations (CALLS, DEFINES, IMPORTS, TESTS), revisions and receipts. Every fact resolves back to a source location; an absent edge means “not established”, not “no dependency”.",
+      "inputs": "A repository, documents, machines or external data",
+      "outputs": "A typed world with revisions, relations and receipts",
+      "interfaces": [
+        "interface:desktop",
+        "interface:hud",
+        "interface:browser",
+        "interface:cli",
+        "interface:mcp"
+      ],
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "docs": [
+        "quickstart"
+      ],
+      "limits": [
+        "Structural coverage is partial",
+        "Not a complete runtime call graph or a semantic oracle"
+      ]
+    },
+    {
+      "id": "cap:observe",
+      "type": "Primitive",
+      "title": "Observe",
+      "slug": "primitive/observe",
+      "status": "implemented",
+      "summary": "Build the world from source: files, symbols, relations, revisions.",
+      "description": "observe turns a directory into a typed world. `physis observe <path>` persists into .physis-next/; `physis roots a b` prints two directories as one namespaced world without writing to disk.",
+      "inputs": "A path (or several roots)",
+      "outputs": "Entities, relations, a revision hash",
+      "interfaces": [
+        "interface:cli",
+        "interface:mcp",
+        "interface:desktop",
+        "interface:hud"
+      ],
+      "sources": [
+        "readme",
+        "quickstart"
+      ]
+    },
+    {
+      "id": "cap:provenance",
+      "type": "Capability",
+      "title": "Provenance & evidence",
+      "slug": "capability/provenance",
+      "status": "implemented",
+      "summary": "Every object carries where it came from; selections carry receipts.",
+      "description": "Context packets ship candidate counts, selection, dropped tokens and ranks. Mutations go through preview → approve → execute → verify with content-hash pins; wrong-actor and stale-pin attempts refuse with reasons and write nothing.",
+      "interfaces": [
+        "interface:mcp",
+        "interface:cli"
+      ],
+      "sources": [
+        "readme",
+        "config"
+      ]
+    },
+    {
+      "id": "cap:revisions",
+      "type": "Capability",
+      "title": "Revisions, history & replay",
+      "slug": "capability/revisions",
+      "status": "implemented",
+      "summary": "A world has revisions; a re-observe diffs the previous snapshot.",
+      "description": "Every re-observe diffs the previous snapshot: added nodes get an accent ring, re-claimed ones a warn ring, CHANGED_IN edges glow, and the header prints +added −removed ~changed. Change detection is content-hash gated.",
+      "interfaces": [
+        "interface:desktop",
+        "interface:hud",
+        "interface:cli"
+      ],
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "cap:reasoning",
+      "type": "Capability",
+      "title": "Deterministic reasoning",
+      "slug": "capability/reasoning",
+      "status": "implemented",
+      "summary": "Structural reasoning and dependency propagation without a model.",
+      "description": "The engine decides with zero learned parameters on the deterministic path: candidates, scores, backend and escalation are printed, never generated prose. Dependency propagation answers “what depends on X” and “what breaks when you change X”.",
+      "interfaces": [
+        "interface:cli",
+        "interface:mcp",
+        "interface:hud"
+      ],
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Dynamic dispatch stays MAY_CALL",
+        "No model in the binary"
+      ]
+    },
+    {
+      "id": "cap:abstention",
+      "type": "Capability",
+      "title": "Abstention",
+      "slug": "capability/abstention",
+      "status": "verified",
+      "summary": "The machine says “I don’t know” instead of guessing.",
+      "description": "On a tree it has never observed, every candidate sits at p=0.000 because there is no outcome history, so it escalates instead of guessing. A machine that answers anyway is the thing this one refuses to be.",
+      "interfaces": [
+        "interface:cli",
+        "interface:hud"
+      ],
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "cap:verification",
+      "type": "Capability",
+      "title": "Verification ladder",
+      "slug": "capability/verification",
+      "status": "implemented",
+      "summary": "preview → approve → execute → verify, with a fail-closed check ladder.",
+      "description": "physis solve states a desired world as a constraint, opens an isolated worktree, executes a caller-supplied act, verifies with bounded checks and reconciles the delta into an append-only constraint log. The ladder stops at the first failing rung; a timeout is unverifiable, never a pass; success requires every declared check to have run and passed.",
+      "interfaces": [
+        "interface:cli",
+        "interface:mcp"
+      ],
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "limits": [
+        "An unreached rung is never evidence",
+        "A timeout is unverifiable, never a pass"
+      ]
+    },
+    {
+      "id": "cap:context",
+      "type": "Capability",
+      "title": "Context compilation",
+      "slug": "capability/context-compilation",
+      "status": "implemented",
+      "summary": "Bounded context under a budget, with a selection receipt.",
+      "description": "The context compiler selects objects under a specified budget and produces a receipt explaining why particular objects were selected. A warm session reuses the packet it built before (byte-identical, hash-checked) — cheaper for the engine, not smaller for the model.",
+      "inputs": "A question and a token budget",
+      "outputs": "A ranked, bounded packet with receipts",
+      "interfaces": [
+        "interface:mcp",
+        "interface:cli",
+        "interface:browser"
+      ],
+      "sources": [
+        "readme",
+        "mcp"
+      ],
+      "limits": [
+        "tok is a heuristic unit, not a bill",
+        "A warm session is cheaper, not smaller"
+      ]
+    },
+    {
+      "id": "cap:mcp",
+      "type": "Technology",
+      "title": "MCP",
+      "slug": "technology/mcp",
+      "status": "implemented",
+      "summary": "234 tools defined, 232 advertised; a tiered surface for agents.",
+      "description": "Agents drive the engine through MCP: physis serve --stdio for agents, physis serve --http for browser/HUD. The catalogue is tiered (core / native / full). physis.describe and physis.actions.here list what applies to a selection and why.",
+      "interfaces": [
+        "interface:mcp",
+        "interface:cli"
+      ],
+      "sources": [
+        "readme",
+        "mcp"
+      ]
+    },
+    {
+      "id": "cap:authority",
+      "type": "Capability",
+      "title": "Authority & approval",
+      "slug": "capability/authority",
+      "status": "implemented",
+      "summary": "Tool and model output are advisory; mutations need preview, approval and verification.",
+      "description": "Actors map token → {actor, clearance} in .physis-next/actors.json (mode 600). Classified worlds refuse HTTP without actors; non-loopback binds refuse without actors. Wrong or missing token → 401; correct → 200. Secrets live in .physis-next/secrets.json, burn-on-read, never in the observation log.",
+      "interfaces": [
+        "interface:mcp",
+        "interface:service"
+      ],
+      "sources": [
+        "readme",
+        "config"
+      ]
+    },
+    {
+      "id": "cap:agents",
+      "type": "Workflow",
+      "title": "Agent loop",
+      "slug": "workflow/agent-loop",
+      "status": "implemented",
+      "summary": "observe → query/context → propose → approve → act → verify, for any harness.",
+      "description": "OpenCode, Hermes, Cline or your own harness drive the engine through MCP. No model, account or network is required for the core loop. agent-setup.py writes OpenCode/Hermes/generic MCP configs plus a 0600 actors example.",
+      "interfaces": [
+        "interface:mcp",
+        "interface:cli"
+      ],
+      "sources": [
+        "readme",
+        "config"
+      ]
+    },
+    {
+      "id": "cap:ingestion",
+      "type": "Capability",
+      "title": "Ingestion layers",
+      "slug": "capability/ingestion",
+      "status": "repo",
+      "summary": "22 declared layers: 16 remote connectors + file/table/mail/pdf/auto + platform catalog.",
+      "description": "The connector registry declares remote sources and local ingestion. Registry presence is not evidence a live connection passed; USGS/GDACS refresh in Theatre is explicit and user-initiated, never polling. Online ingestion must be explicitly enabled, bounded, provenance-preserving and replayable from cache.",
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop",
+        "interface:cli"
+      ],
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "limits": [
+        "Declared ≠ live-tested",
+        "No cloud account required for offline operation"
+      ]
+    },
+    {
+      "id": "interface:desktop",
+      "type": "Interface",
+      "title": "Native desktop",
+      "slug": "interface/desktop",
+      "status": "implemented",
+      "summary": "physis-gui — the world in a window; 39 tabs over one snapshot.",
+      "description": "Launch: physis-gui --path <world>. Two depths (simple / advanced), a command palette (Ctrl+K), a receipts drawer (ctrl+r), blast radius on a staged write, and a stop control on a running harness. Every pane reads the snapshot the CLI observes.",
+      "sources": [
+        "readme",
+        "quickstart"
+      ],
+      "limits": [
+        "Per-screen acceptance journeys NOT_RUN"
+      ]
+    },
+    {
+      "id": "interface:ribbon",
+      "type": "Interface",
+      "title": "Ribbon workbench",
+      "slug": "interface/ribbon-workbench",
+      "status": "implemented",
+      "summary": "physis-gui --workbench — a ribbon layout over the same world.",
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "interface:hud",
+      "type": "Interface",
+      "title": "Terminal HUD",
+      "slug": "interface/hud",
+      "status": "implemented",
+      "summary": "physis-hud — a terminal workbench, 35 tabs.",
+      "description": "Cognition (:cog) shows the decision trace; Notebook cells reference real objects; Editor stages a diff and writes through the canonical path; Interview asks, designs, quizzes and prints cheat sheets; Graph/Relations/Scale/Diff navigate the world. physis-hud --snapshot renders one frame and exits.",
+      "sources": [
+        "readme",
+        "quickstart"
+      ]
+    },
+    {
+      "id": "interface:browser",
+      "type": "Interface",
+      "title": "Browser faces",
+      "slug": "interface/browser",
+      "status": "implemented",
+      "summary": "physis serve --http — 19 routes over one world.",
+      "description": "Routes: world, graph, globe, workbench, catalogue, code, control, docs, evidence, industrial, ops, OSINT, compliance, cyber, distribution, health, people, plan, settings.",
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Per-surface acceptance journeys NOT_RUN — presence is not certified parity"
+      ]
+    },
+    {
+      "id": "interface:overlay",
+      "type": "Interface",
+      "title": "Overlay",
+      "slug": "interface/overlay",
+      "status": "implemented",
+      "summary": "physis-overlay — an ambient view over the world.",
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "interface:paper",
+      "type": "Interface",
+      "title": "Paper",
+      "slug": "interface/paper",
+      "status": "implemented",
+      "summary": "physis-gui --paper — a printable view of the same world.",
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "interface:field",
+      "type": "Interface",
+      "title": "Field",
+      "slug": "interface/field",
+      "status": "implemented",
+      "summary": "physis-field — a field interface binary.",
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "interface:cli",
+      "type": "Interface",
+      "title": "CLI",
+      "slug": "interface/cli",
+      "status": "implemented",
+      "summary": "physis — observe, query, context, act, demo, q, export, flows, path, processes, review, wiki.",
+      "description": "physis demo runs a 7-stage observe→act→verify loop; physis q answers with citations to primitives and abstains when it cannot; physis export --html writes one self-contained page; physis cypher is a backup view refused unless PHYSIS_CYPHER=1.",
+      "sources": [
+        "readme",
+        "quickstart"
+      ]
+    },
+    {
+      "id": "interface:mcp",
+      "type": "Interface",
+      "title": "MCP server",
+      "slug": "interface/mcp",
+      "status": "implemented",
+      "summary": "physis serve --stdio — the agent surface.",
+      "sources": [
+        "readme",
+        "config"
+      ]
+    },
+    {
+      "id": "interface:service",
+      "type": "Interface",
+      "title": "Platform server",
+      "slug": "interface/platform-server",
+      "status": "implemented",
+      "summary": "physis-platform-server — the ninth binary, optional.",
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "interface:world",
+      "type": "Interface",
+      "title": "physis-world",
+      "slug": "interface/world",
+      "status": "implemented",
+      "summary": "physis-world — a world binary in the distribution.",
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "machine:kernel",
+      "type": "Concept",
+      "title": "Kernel",
+      "slug": "concept/kernel",
+      "status": "implemented",
+      "summary": "One kernel; machines are pure reducers over it.",
+      "description": "Each machine perceives a slice of the world, applies one primitive and emits an Observation. No machine owns state; the graph does.",
+      "sources": [
+        "readme"
+      ]
+    },
+    {
+      "id": "machine:chronos",
+      "type": "Primitive",
+      "title": "chronos",
+      "slug": "machine/chronos",
+      "status": "repo",
+      "summary": "temporal ordering across revisions",
+      "description": "Perceives revisions, commits and modification order; emits ordered change events with the revision each fact belongs to.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:topos",
+      "type": "Primitive",
+      "title": "topos",
+      "slug": "machine/topos",
+      "status": "repo",
+      "summary": "structural placement of symbols",
+      "description": "Perceives where a symbol lives (file, module, crate, line span); emits source locations and containment edges.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:soma",
+      "type": "Primitive",
+      "title": "soma",
+      "slug": "machine/soma",
+      "status": "repo",
+      "summary": "the body of the codebase",
+      "description": "Perceives the repository as a whole; emits the shape a context packet is compiled from.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:kinesis",
+      "type": "Primitive",
+      "title": "kinesis",
+      "slug": "machine/kinesis",
+      "status": "repo",
+      "summary": "motion and execution paths",
+      "description": "Perceives call edges between symbols; emits CALLS relations, with MAY_CALL kept honest for dynamic dispatch.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:chroma",
+      "type": "Primitive",
+      "title": "chroma",
+      "slug": "machine/chroma",
+      "status": "repo",
+      "summary": "classification of regions",
+      "description": "Perceives the kind of each region (function, struct, trait, test, config, doc); emits classifications that let a packet prefer definitions over noise.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:krisis",
+      "type": "Primitive",
+      "title": "krisis",
+      "slug": "machine/krisis",
+      "status": "repo",
+      "summary": "decision points and branching",
+      "description": "Perceives conditionals and the branches a change can reach; emits branch surfaces so impact analysis is not a flat caller list.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:pathos",
+      "type": "Primitive",
+      "title": "pathos",
+      "slug": "machine/pathos",
+      "status": "repo",
+      "summary": "affected paths and impact",
+      "description": "Perceives what depends on a symbol, transitively, and which tests touch it; emits affected paths and tests at risk.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:polis",
+      "type": "Primitive",
+      "title": "polis",
+      "slug": "machine/polis",
+      "status": "repo",
+      "summary": "module and package polity",
+      "description": "Perceives packages, crates and the boundaries between them; emits cross-boundary edges, where grep is weakest.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:plutos",
+      "type": "Primitive",
+      "title": "plutos",
+      "slug": "machine/plutos",
+      "status": "repo",
+      "summary": "resource and token economy",
+      "description": "Perceives candidate objects, their token cost and the budget; emits the selection ledger — what fit, what was dropped, and why.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:erosp",
+      "type": "Primitive",
+      "title": "erosp",
+      "slug": "machine/erosp",
+      "status": "repo",
+      "summary": "positive coupling",
+      "description": "Perceives symbols that co-occur and change together; emits the neighbours an edit is likely to need.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:erosa",
+      "type": "Primitive",
+      "title": "erosa",
+      "slug": "machine/erosa",
+      "status": "repo",
+      "summary": "negative coupling and friction",
+      "description": "Perceives contradictions and divergence between related facts; emits conflicts, surfaced instead of averaged away.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:harmony",
+      "type": "Primitive",
+      "title": "harmony",
+      "slug": "machine/harmony",
+      "status": "repo",
+      "summary": "coherence checks",
+      "description": "Perceives whether the parts of the world agree; emits coherence signals and disagreements that need a human.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:euclid",
+      "type": "Primitive",
+      "title": "euclid",
+      "slug": "machine/euclid",
+      "status": "repo",
+      "summary": "geometric distance structure",
+      "description": "Perceives structural distance between symbols and files; emits nearness, used to rank context instead of recency alone.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:empedocles",
+      "type": "Primitive",
+      "title": "empedocles",
+      "slug": "machine/empedocles",
+      "status": "repo",
+      "summary": "mixture and separation",
+      "description": "Perceives which roots a region is made of and how they separate; emits composition and decomposition of a subsystem.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:elenchus",
+      "type": "Primitive",
+      "title": "elenchus",
+      "slug": "machine/elenchus",
+      "status": "repo",
+      "summary": "cross-examination",
+      "description": "Perceives a claim and the evidence that would support or refute it; emits supported / contradicted / not established.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:lex",
+      "type": "Primitive",
+      "title": "lex",
+      "slug": "machine/lex",
+      "status": "repo",
+      "summary": "rules and governance",
+      "description": "Perceives governance rules and the actions they constrain; emits permitted and blocked actions with the deciding rule.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:techne",
+      "type": "Primitive",
+      "title": "techne",
+      "slug": "machine/techne",
+      "status": "repo",
+      "summary": "craft and patterns",
+      "description": "Perceives implementation patterns repeated across the codebase; emits reusable shapes so a change follows the house style.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:oee",
+      "type": "Primitive",
+      "title": "oee",
+      "slug": "machine/oee",
+      "status": "repo",
+      "summary": "effectiveness and throughput",
+      "description": "Perceives cost and latency of each step in a run; emits effectiveness figures per operation, with denominators.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "machine:semiotic_grid",
+      "type": "Primitive",
+      "title": "semiotic_grid",
+      "slug": "machine/semiotic-grid",
+      "status": "repo",
+      "summary": "signs, meaning and naming",
+      "description": "Perceives names, identifiers and the vocabulary of the codebase; emits meaning so a query resolves to the right symbol.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "integration:usgs-earthquakes",
+      "type": "Integration",
+      "title": "USGS earthquakes",
+      "slug": "integration/usgs-earthquakes",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:gdacs-events",
+      "type": "Integration",
+      "title": "GDACS events",
+      "slug": "integration/gdacs-events",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:open-meteo-weather",
+      "type": "Integration",
+      "title": "Open-Meteo weather",
+      "slug": "integration/open-meteo-weather",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:ecb-foreign-exchange",
+      "type": "Integration",
+      "title": "ECB foreign exchange",
+      "slug": "integration/ecb-foreign-exchange",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:world-bank",
+      "type": "Integration",
+      "title": "World Bank",
+      "slug": "integration/world-bank",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:sec-edgar",
+      "type": "Integration",
+      "title": "SEC EDGAR",
+      "slug": "integration/sec-edgar",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:noaa-swpc",
+      "type": "Integration",
+      "title": "NOAA SWPC",
+      "slug": "integration/noaa-swpc",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:crossref",
+      "type": "Integration",
+      "title": "Crossref",
+      "slug": "integration/crossref",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:celestrak-orbital-elements",
+      "type": "Integration",
+      "title": "CelesTrak orbital elements",
+      "slug": "integration/celestrak-orbital-elements",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:eurostat",
+      "type": "Integration",
+      "title": "Eurostat",
+      "slug": "integration/eurostat",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:openfda",
+      "type": "Integration",
+      "title": "OpenFDA",
+      "slug": "integration/openfda",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:un-comtrade",
+      "type": "Integration",
+      "title": "UN Comtrade",
+      "slug": "integration/un-comtrade",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:gleif",
+      "type": "Integration",
+      "title": "GLEIF",
+      "slug": "integration/gleif",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "integration:pubmed",
+      "type": "Integration",
+      "title": "PubMed",
+      "slug": "integration/pubmed",
+      "status": "repo",
+      "summary": "Declared in the connector registry. Registry presence is not evidence a live connection passed.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ],
+      "limits": [
+        "Declared ≠ live-tested"
+      ]
+    },
+    {
+      "id": "world:swe",
+      "type": "Application",
+      "title": "Software engineering world",
+      "slug": "world/software-engineering",
+      "status": "demonstrated",
+      "summary": "A repository, an agent, a proposed change — and the consequences, checked.",
+      "description": "The agent proposes a change. Physis evaluates its observable consequences: a missed dependency, a failed check, a receipted refusal, a repair, and a verified result. Every line comes from the run, not from prose.",
+      "sources": [
+        "readme",
+        "demo"
+      ],
+      "media": [
+        "media:gate-demo",
+        "media:technical-demo"
+      ],
+      "interfaces": [
+        "interface:cli",
+        "interface:mcp",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "world:ceo",
+      "type": "Application",
+      "title": "CEO world",
+      "slug": "world/ceo",
+      "status": "roadmap",
+      "summary": "A fictional company: spreadsheets, departments, costs, revenue, orders, rules and discrepancies.",
+      "description": "Physis beside a spreadsheet: a changed cell propagates through the modelled business dependencies, and you inspect which commitments, margins or assumptions are affected. Synthetic data.",
+      "sources": [
+        "readme",
+        "demo"
+      ],
+      "media": [
+        "media:spreadsheets"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ]
+    },
+    {
+      "id": "world:legal",
+      "type": "Application",
+      "title": "Legal world",
+      "slug": "world/legal",
+      "status": "roadmap",
+      "summary": "Documents, events, statements, parties, claims, evidence and contradictions.",
+      "description": "Traverse from a claim to the original evidence. Structural assistance, not legal judgment. Synthetic data.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ]
+    },
+    {
+      "id": "world:research",
+      "type": "Application",
+      "title": "Research world",
+      "slug": "world/research",
+      "status": "roadmap",
+      "summary": "Papers, observations, hypotheses, models, experiments, predictions and contradictions.",
+      "description": "Show how different observations can support or challenge a model. Synthetic data.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "world:operational",
+      "type": "Application",
+      "title": "Operational world",
+      "slug": "world/operational",
+      "status": "roadmap",
+      "summary": "A synthetic facility: machines, dependencies, services, sensors and operating rules.",
+      "description": "A changing state, an inconsistent observation, an investigation and a proposed corrective action. Synthetic data.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser",
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "world:personal",
+      "type": "Application",
+      "title": "Personal computer world",
+      "slug": "world/personal",
+      "status": "roadmap",
+      "summary": "One person: documents, projects, tasks, calendar events, notes and agents.",
+      "description": "Physis as an underlying model connecting these activities without demanding that every application be replaced. Synthetic data.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:desktop"
+      ]
+    },
+    {
+      "id": "media:trailer",
+      "type": "Demonstration",
+      "title": "Launch trailer",
+      "slug": "media/launch-trailer",
+      "status": "demonstrated",
+      "summary": "physis-launch-trailer.mp4 — 24s product trailer.",
+      "sources": [
+        "demo"
+      ],
+      "media": [
+        "media:trailer"
+      ]
+    },
+    {
+      "id": "media:flythrough",
+      "type": "Demonstration",
+      "title": "World flythrough",
+      "slug": "media/world-flythrough",
+      "status": "demonstrated",
+      "summary": "physis-world-flythrough.mp4 — 12s worldspace flythrough.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:physical-loop",
+      "type": "Demonstration",
+      "title": "Physical loop",
+      "slug": "media/physical-loop",
+      "status": "demonstrated",
+      "summary": "physis-physical-loop.mp4 — 13s physical-loop demonstration.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:spreadsheets",
+      "type": "Demonstration",
+      "title": "Spreadsheets demo",
+      "slug": "media/spreadsheets",
+      "status": "demonstrated",
+      "summary": "physis-spreadsheets-demo.mp4 — 27s spreadsheet companion workflow.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:hello-earth",
+      "type": "Demonstration",
+      "title": "From hello world to living Earth",
+      "slug": "media/hello-world-to-living-earth",
+      "status": "demonstrated",
+      "summary": "from-hello-world-to-living-earth.gif — typed-world evolution.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:neon",
+      "type": "Demonstration",
+      "title": "Neon typed world model evolution",
+      "slug": "media/neon-evolution",
+      "status": "demonstrated",
+      "summary": "neon-typed-world-model-evolution.gif — world-model evolution visual.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:technical-demo",
+      "type": "Demonstration",
+      "title": "Technical demonstration",
+      "slug": "media/technical-demo",
+      "status": "demonstrated",
+      "summary": "physis-technical-demo.mp4 — 150s full technical demonstration.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:vertical",
+      "type": "Demonstration",
+      "title": "Vertical launch cut",
+      "slug": "media/launch-vertical",
+      "status": "demonstrated",
+      "summary": "physis-launch-vertical.mp4 — 42s vertical cut.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:launch-x",
+      "type": "Demonstration",
+      "title": "Launch cut (X format)",
+      "slug": "media/launch-x",
+      "status": "demonstrated",
+      "summary": "physis-launch-x.mp4 — 42s X-format cut.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:theatre",
+      "type": "Demonstration",
+      "title": "Theatre / geography ribbon",
+      "slug": "media/theatre",
+      "status": "demonstrated",
+      "summary": "theatre.mp4 — 16s theatre/geography ribbon capture.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:gate-demo",
+      "type": "Demonstration",
+      "title": "The agent said it was done. Physis checked.",
+      "slug": "media/gate-demo",
+      "status": "demonstrated",
+      "summary": "A 72-second recorded run: a claim sealed before the edit, a missed call site caught by pre-written tests, a receipted refusal, a repair.",
+      "sources": [
+        "demo"
+      ]
+    },
+    {
+      "id": "media:apex",
+      "type": "Demonstration",
+      "title": "PHYSIS APEX concept film",
+      "slug": "media/apex",
+      "status": "demonstrated",
+      "summary": "A 24s concept film: from information to reality.",
+      "sources": [
+        "downloads"
+      ]
+    },
+    {
+      "id": "media:self-demo",
+      "type": "Demonstration",
+      "title": "physis-next observes itself",
+      "slug": "media/self-demo",
+      "status": "demonstrated",
+      "summary": "156 Rust files → 4,314 entities, 13,660 relations, 2,795 symbols, 844 tests; 9 steps all passing.",
+      "sources": [
+        "downloads"
+      ]
+    },
+    {
+      "id": "cap:atlas-v2",
+      "type": "Capability",
+      "title": "Atlas v2 — World model of civilization",
+      "slug": "capability/atlas-v2",
+      "status": "implemented",
+      "summary": "13,792 entities, 28,226 observations, 14,434 relations across 28 centuries.",
+      "description": "A world model of civilization: polities, people, events, technologies, places. 177 Natural Earth countries, 1,685 Cliopatria polities with Wikidata resolution, 348 Seshat profiles. Every entity carries provenance. Available through the Prometheus branch.",
+      "inputs": "Historical datasets (Cliopatria, Natural Earth, Seshat)",
+      "outputs": "A typed world model of civilization",
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser",
+        "interface:hud"
+      ],
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Browser search gaps remain",
+        "Globe projection limited to 1,000 items",
+        "Hermes integration 14 failures",
+        "Prometheus branch not yet merged"
+      ]
+    },
+    {
+      "id": "cap:continuum",
+      "type": "Capability",
+      "title": "Continuum — Semantic navigation",
+      "slug": "capability/continuum",
+      "status": "experimental",
+      "summary": "Radial focus, semantic neighbourhoods, clickable breadcrumbs, animated transitions.",
+      "description": "Navigate reality at different levels of granularity while preserving structural relationships. Semantic neighbourhood computation traverses declared dependency relationships. Radial focus with differential node scaling. Clickable semantic breadcrumbs. 200ms animated layout transitions with reduced-motion support.",
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ],
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Neighbourhood recalculated during rendering (needs caching)",
+        "New nodes default to zero coordinates",
+        "Large worlds need LOD rendering"
+      ]
+    },
+    {
+      "id": "cap:aphrodite",
+      "type": "Interface",
+      "title": "Aphrodite — Next-generation interface",
+      "slug": "interface/aphrodite",
+      "status": "implemented",
+      "summary": "Browser-based interface with Home, Explore, Studio, command palette and process comparison.",
+      "description": "The next commercial interface. Committed screenshots: Home (light/dark), Rome exploration, command palette, Studio component catalogue, View specifications, process comparison, context menus. Should be the basis for next commercial recordings.",
+      "interfaces": [
+        "interface:browser"
+      ],
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Prometheus branch not yet merged",
+        "Per-surface acceptance journeys NOT_RUN"
+      ]
+    },
+    {
+      "id": "cap:n8n-integration",
+      "type": "Integration",
+      "title": "n8n Community Node",
+      "slug": "integration/n8n",
+      "status": "roadmap",
+      "summary": "Physis world-state and evidence operations as n8n community nodes.",
+      "description": "n8n acknowledged our partnership inquiry. Routes: community node development, node verification, affiliate program (12-month revenue sharing), Experts Partner Program (closed pilot). Operations: observe, query, evidence, compare, verify. 5 workflow templates planned.",
+      "interfaces": [
+        "interface:mcp"
+      ],
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "Not yet published",
+        "Verification pending",
+        "Affiliate program not activated"
+      ]
+    },
+    {
+      "id": "cap:agora",
+      "type": "Application",
+      "title": "Physis Agora — Economic intelligence",
+      "slug": "application/agora",
+      "status": "experimental",
+      "summary": "Autonomous economic intelligence: observe markets, discover opportunities, generate products.",
+      "description": "30 business hypotheses from 40 GitHub observations. Top: multi-repo agent demand radar (score 8.85). EUR 1,930/mo projected surplus. Procurement intelligence via TED API. Agent diagnostic bundle. Demand radar. All hypotheses inferred, not confirmed.",
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ],
+      "sources": [
+        "readme"
+      ],
+      "limits": [
+        "No confirmed demand",
+        "No customers, no revenue",
+        "Hypotheses only, not products"
+      ]
+    },
+    {
+      "id": "cap:globe",
+      "type": "Capability",
+      "title": "Geographic & operational intelligence",
+      "slug": "capability/globe",
+      "status": "repo",
+      "summary": "A globe with selectable layers, projections and a timeline.",
+      "description": "The browser globe face and Theatre ribbon capture geography, events, sources and time-dependent observations. Every simulated or illustrative dataset must be labelled.",
+      "interfaces": [
+        "interface:browser"
+      ],
+      "sources": [
+        "readme",
+        "demo"
+      ],
+      "media": [
+        "media:theatre"
+      ],
+      "limits": [
+        "Illustrative datasets must be labelled as such"
+      ]
+    },
+    {
+      "id": "solution:excel",
+      "type": "Application",
+      "title": "Excel discrepancy detection",
+      "slug": "solutions/excel",
+      "status": "demonstrated",
+      "summary": "Find margin mismatches, price inconsistencies and delayed deliveries in spreadsheets.",
+      "description": "Physis alongside Excel: open a spreadsheet, Physis identifies discrepancies, traces evidence, explains dependencies and proposes corrective actions. Read-only by default. Synthetic data demonstration available.",
+      "sources": [
+        "readme",
+        "demo"
+      ],
+      "media": [
+        "media:spreadsheets"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ]
+    },
+    {
+      "id": "solution:agent-verification",
+      "type": "Application",
+      "title": "Agent execution verification",
+      "slug": "solutions/agent-verification",
+      "status": "demonstrated",
+      "summary": "Replay agent actions and independently verify outcomes.",
+      "description": "Physis records agent execution as typed observations. Replay, inspect evidence, verify against rules. Baseline vs augmented agent comparison available.",
+      "sources": [
+        "readme",
+        "demo"
+      ],
+      "media": [
+        "media:gate-demo"
+      ],
+      "interfaces": [
+        "interface:cli",
+        "interface:mcp"
+      ]
+    },
+    {
+      "id": "solution:codebase-map",
+      "type": "Application",
+      "title": "Repository dependency visualization",
+      "slug": "solutions/codebase-map",
+      "status": "implemented",
+      "summary": "Visualize repository dependencies, blast radius and change impact.",
+      "description": "physis observe turns a repository into a typed world. Context compilation selects relevant objects under a budget. Dependency propagation answers \"what breaks when you change X\".",
+      "sources": [
+        "readme",
+        "quickstart"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser",
+        "interface:cli"
+      ]
+    },
+    {
+      "id": "solution:industrial",
+      "type": "Application",
+      "title": "Industrial process intelligence",
+      "slug": "solutions/industrial",
+      "status": "demonstrated",
+      "summary": "Batch traceability, quality control, engineering change impact.",
+      "description": "Paper manufacturing: trace defective batches to materials, machines and quality checks. Engineering: BOM change impact propagation. Warehouse: stock issues and supplier performance.",
+      "sources": [
+        "readme",
+        "demo"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ]
+    },
+    {
+      "id": "solution:local-ai",
+      "type": "Application",
+      "title": "Offline AI infrastructure",
+      "slug": "solutions/local-ai",
+      "status": "implemented",
+      "summary": "No cloud, no account, no network required for core operation.",
+      "description": "Physis runs entirely offline. No model ships in the binary. No cloud account required. Authority and approval built in. Secrets are burn-on-read.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:cli",
+        "interface:desktop",
+        "interface:hud"
+      ]
+    },
+    {
+      "id": "solution:workflow-replay",
+      "type": "Application",
+      "title": "Workflow replay and verification",
+      "slug": "solutions/workflow-replay",
+      "status": "demonstrated",
+      "summary": "Replay workflows, detect failures, inspect conditions, repair.",
+      "description": "Self-correcting automation: detect failure, inspect violated rule, apply repair, verify, re-execute. Based on the receipt-demo pattern.",
+      "sources": [
+        "readme",
+        "demo"
+      ],
+      "interfaces": [
+        "interface:cli",
+        "interface:mcp"
+      ]
+    },
+    {
+      "id": "solution:procurement",
+      "type": "Application",
+      "title": "Automated tender discovery",
+      "slug": "solutions/procurement",
+      "status": "experimental",
+      "summary": "European public procurement intelligence via TED API.",
+      "description": "Monitor European tenders, match against company capabilities, generate alerts. Physis Agora economic intelligence. All hypotheses inferred, not confirmed.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:browser"
+      ]
+    },
+    {
+      "id": "integration:opencode",
+      "type": "Integration",
+      "title": "OpenCode",
+      "slug": "integrations/opencode",
+      "status": "implemented",
+      "summary": "Persistent context and world-state for OpenCode agents.",
+      "description": "OpenCode drives the engine through MCP. Persistent world state across sessions. Context compilation under budget. Authority and approval built in.",
+      "sources": [
+        "readme",
+        "config"
+      ],
+      "interfaces": [
+        "interface:mcp",
+        "interface:cli"
+      ]
+    },
+    {
+      "id": "integration:hermes",
+      "type": "Integration",
+      "title": "Hermes",
+      "slug": "integrations/hermes",
+      "status": "implemented",
+      "summary": "World-model integration for Hermes agents.",
+      "description": "Hermes agents drive the engine through MCP. 14 integration failures reported against current engine. Being repaired.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:mcp"
+      ],
+      "limits": [
+        "14 Hermes integration failures"
+      ]
+    },
+    {
+      "id": "integration:n8n",
+      "type": "Integration",
+      "title": "n8n",
+      "slug": "integrations/n8n",
+      "status": "roadmap",
+      "summary": "Verified workflow automation with Physis evidence.",
+      "description": "n8n community node: observe, query, evidence, compare, verify. 5 workflow templates. Affiliate program available. n8n acknowledged partnership inquiry.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:mcp"
+      ],
+      "limits": [
+        "Not yet published",
+        "Verification pending"
+      ]
+    },
+    {
+      "id": "integration:replant",
+      "type": "Integration",
+      "title": "Replant",
+      "slug": "integrations/replant",
+      "status": "demonstrated",
+      "summary": "Agent skill marketplace packaging.",
+      "description": "Agensi invited monetization of Physis Replant through their agent skill marketplace. 70% creator revenue share. Buyers discover skills through AI agents.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:mcp"
+      ]
+    },
+    {
+      "id": "world:atlas",
+      "type": "Application",
+      "title": "World Atlas (Historical)",
+      "slug": "world/atlas",
+      "status": "implemented",
+      "summary": "13,792 entities across 28 centuries. Historical civilizations, geography, ideas.",
+      "description": "Physis Atlas v2: polities, people, events, technologies, places. 177 countries, 1,685 polities, 348 Seshat profiles. Every entity carries provenance. Available through Prometheus branch.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser",
+        "interface:hud"
+      ]
+    },
+    {
+      "id": "world:agora",
+      "type": "Application",
+      "title": "Physis Agora",
+      "slug": "world/agora",
+      "status": "experimental",
+      "summary": "Economic intelligence: discover opportunities, generate products, measure revenue.",
+      "description": "30 business hypotheses from 40 GitHub observations. Procurement intelligence via TED. Agent diagnostic bundle. Demand radar. All hypotheses inferred, not confirmed.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ]
+    },
+    {
+      "id": "product:context-mcp",
+      "type": "Application",
+      "title": "Physis Context MCP",
+      "slug": "products/context-mcp",
+      "status": "implemented",
+      "summary": "Licensed MCP server for coding agents. 12 read-only tools. EUR 49 founders / EUR 79 standard.",
+      "description": "Physis Context MCP: a licensed MCP server providing world-state, evidence and verification tools for coding agents. 12 tools: context, explore, impact, and more. Offline Ed25519 license. Linux x86_64. Creem checkout being configured.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:mcp",
+        "interface:cli"
+      ],
+      "limits": [
+        "Linux x86_64 only",
+        "Creem checkout not yet live",
+        "EULA draft not reviewed by counsel"
+      ]
+    },
+    {
+      "id": "product:replant",
+      "type": "Application",
+      "title": "Physis Replant",
+      "slug": "products/replant",
+      "status": "demonstrated",
+      "summary": "Agent skill marketplace packaging. Verified workflow replay and evidence-backed analysis.",
+      "description": "Physis Replant: packaged agent skills for Agensi marketplace. Verified workflow replay, repository dependency analysis, evidence-backed document analysis. 70% creator revenue share on Agensi.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:mcp"
+      ],
+      "limits": [
+        "Marketplace submission pending",
+        "Skills not yet packaged"
+      ]
+    },
+    {
+      "id": "product:industrial-audit",
+      "type": "Application",
+      "title": "Physis Operational Audit",
+      "slug": "products/industrial-audit",
+      "status": "demonstrated",
+      "summary": "EUR 1,500 diagnostic audit. One business process, discrepancies, dependencies, interactive model.",
+      "description": "Physis Operational Audit: import one business process and its data. Identify discrepancies, dependencies and inefficiencies. Deliver interactive operational model. Demonstrate findings to management. Optional implementation EUR 5,000-25,000.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser"
+      ]
+    },
+    {
+      "id": "product:atlas",
+      "type": "Application",
+      "title": "Physis Atlas",
+      "slug": "products/atlas",
+      "status": "implemented",
+      "summary": "World model of civilization. 13,792 entities, 28 centuries. Available in Prometheus branch.",
+      "description": "Physis Atlas v2: 13,792 entities, 28,226 observations, 14,434 relations across 28 centuries. Polities, people, events, technologies, places. Every entity carries provenance. Prometheus branch, not yet merged.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:desktop",
+        "interface:browser",
+        "interface:hud"
+      ],
+      "limits": [
+        "Prometheus branch not yet merged",
+        "Browser search gaps",
+        "Hermes 14 failures"
+      ]
+    },
+    {
+      "id": "product:sdk",
+      "type": "Application",
+      "title": "Physis SDK",
+      "slug": "products/sdk",
+      "status": "implemented",
+      "summary": "Embeddable infrastructure. 23 crates, 4 language bindings (Rust, Python, TypeScript, C).",
+      "description": "Physis SDK: 23 extracted crates, 4 language bindings. Evidence facade, rules, TMS, verify-kit, world-lite. 4/4 binding smoke tests. Not yet published to registries.",
+      "sources": [
+        "readme"
+      ],
+      "interfaces": [
+        "interface:cli"
+      ],
+      "limits": [
+        "Not yet published to registries",
+        "Comprehensive tests pending"
+      ]
+    },
+    {
+      "id": "contact:me",
+      "type": "Documentation",
+      "title": "Contact",
+      "slug": "contact",
+      "status": "implemented",
+      "summary": "Get in touch with Giovanni Pezzin, creator of Physis.",
+      "description": "Contact Giovanni Pezzin for partnerships, demonstrations, enterprise pilots, or technical inquiries. Visit praxisweb.xyz/me for direct contact.",
+      "sources": [
+        "readme"
+      ],
+      "docs": [
+        "quickstart"
+      ]
+    },
+    {
+      "id": "concept:foundations",
+      "type": "Concept",
+      "title": "Foundations",
+      "slug": "concept/foundations",
+      "status": "roadmap",
+      "summary": "Typed worlds, ontology, cybernetics, truth maintenance, structural invariants.",
+      "description": "An optional, deeply explorable section. Separate intellectual inspiration, proposed research and implemented mechanisms. The central claim: a structure can recur across different substrates without making those substrates identical.",
+      "sources": [
+        "readme"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "release:computer-1.11.4",
+      "target": "cap:world-model",
+      "predicate": "Demonstrates",
+      "description": "The release binary demonstrates the typed world model."
+    },
+    {
+      "source": "release:computer-1.11.4",
+      "target": "evidence:qualification",
+      "predicate": "Supported by",
+      "description": "Release qualification evidence."
+    },
+    {
+      "source": "release:computer-1.11.4",
+      "target": "release:version-skew",
+      "predicate": "Contradicts",
+      "description": "The source reports a higher version than the distribution."
+    },
+    {
+      "source": "cap:world-model",
+      "target": "cap:observe",
+      "predicate": "Depends on",
+      "description": "A world is built by observing."
+    },
+    {
+      "source": "cap:world-model",
+      "target": "cap:provenance",
+      "predicate": "Depends on",
+      "description": "Facts carry provenance and receipts."
+    },
+    {
+      "source": "cap:world-model",
+      "target": "cap:revisions",
+      "predicate": "Depends on",
+      "description": "A world has revisions and history."
+    },
+    {
+      "source": "cap:world-model",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "The world model is one kernel with many reducers."
+    },
+    {
+      "source": "cap:observe",
+      "target": "cap:ingestion",
+      "predicate": "Uses",
+      "description": "Observation reads from ingestion layers."
+    },
+    {
+      "source": "cap:reasoning",
+      "target": "cap:world-model",
+      "predicate": "Depends on",
+      "description": "Reasoning runs over the typed world."
+    },
+    {
+      "source": "cap:reasoning",
+      "target": "cap:abstention",
+      "predicate": "Enables",
+      "description": "Abstention is the honest default of the reasoning path."
+    },
+    {
+      "source": "cap:reasoning",
+      "target": "cap:verification",
+      "predicate": "Enables",
+      "description": "Reasoning feeds verification."
+    },
+    {
+      "source": "cap:verification",
+      "target": "cap:authority",
+      "predicate": "Depends on",
+      "description": "Verification runs inside the authority model."
+    },
+    {
+      "source": "cap:context",
+      "target": "cap:world-model",
+      "predicate": "Depends on",
+      "description": "Context is compiled from the world."
+    },
+    {
+      "source": "cap:context",
+      "target": "machine:plutos",
+      "predicate": "Uses",
+      "description": "The selection ledger is the economy machine."
+    },
+    {
+      "source": "cap:mcp",
+      "target": "cap:agents",
+      "predicate": "Enables",
+      "description": "MCP is how agents drive the engine."
+    },
+    {
+      "source": "cap:agents",
+      "target": "cap:authority",
+      "predicate": "Depends on",
+      "description": "Agents act under preview/approve/verify."
+    },
+    {
+      "source": "cap:agents",
+      "target": "cap:context",
+      "predicate": "Uses",
+      "description": "Agents receive bounded context."
+    },
+    {
+      "source": "world:swe",
+      "target": "cap:agents",
+      "predicate": "Demonstrates",
+      "description": "The software-engineering world demonstrates the agent loop."
+    },
+    {
+      "source": "world:swe",
+      "target": "cap:verification",
+      "predicate": "Demonstrates",
+      "description": "A missed dependency, a refusal, a repair, a verified result."
+    },
+    {
+      "source": "world:swe",
+      "target": "media:gate-demo",
+      "predicate": "Demonstrates",
+      "description": "Recorded run of the world."
+    },
+    {
+      "source": "world:ceo",
+      "target": "cap:world-model",
+      "predicate": "Demonstrates",
+      "description": "A spreadsheet becomes a modelled business."
+    },
+    {
+      "source": "world:ceo",
+      "target": "media:spreadsheets",
+      "predicate": "Demonstrates",
+      "description": "Spreadsheet companion workflow."
+    },
+    {
+      "source": "world:legal",
+      "target": "cap:provenance",
+      "predicate": "Demonstrates",
+      "description": "A claim traces to original evidence."
+    },
+    {
+      "source": "world:research",
+      "target": "cap:reasoning",
+      "predicate": "Demonstrates",
+      "description": "Observations support or challenge a model."
+    },
+    {
+      "source": "world:operational",
+      "target": "cap:abstention",
+      "predicate": "Demonstrates",
+      "description": "An inconsistent observation triggers investigation."
+    },
+    {
+      "source": "world:personal",
+      "target": "cap:world-model",
+      "predicate": "Demonstrates",
+      "description": "One model connects activities."
+    },
+    {
+      "source": "cap:globe",
+      "target": "cap:ingestion",
+      "predicate": "Depends on",
+      "description": "Globe layers come from connectors."
+    },
+    {
+      "source": "cap:globe",
+      "target": "media:theatre",
+      "predicate": "Demonstrates",
+      "description": "Theatre/geography capture."
+    },
+    {
+      "source": "interface:browser",
+      "target": "cap:globe",
+      "predicate": "Available through",
+      "description": "The globe is a browser route."
+    },
+    {
+      "source": "interface:browser",
+      "target": "cap:context",
+      "predicate": "Available through",
+      "description": "The workbench route exposes context."
+    },
+    {
+      "source": "interface:desktop",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "The desktop is a window on the world."
+    },
+    {
+      "source": "interface:hud",
+      "target": "cap:reasoning",
+      "predicate": "Available through",
+      "description": "The cognition tab shows the decision trace."
+    },
+    {
+      "source": "interface:cli",
+      "target": "cap:observe",
+      "predicate": "Available through",
+      "description": "physis observe."
+    },
+    {
+      "source": "interface:mcp",
+      "target": "cap:mcp",
+      "predicate": "Implements",
+      "description": "The MCP server implements the tool surface."
+    },
+    {
+      "source": "interface:service",
+      "target": "cap:authority",
+      "predicate": "Implements",
+      "description": "The platform server enforces actors."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:usgs-earthquakes",
+      "predicate": "Uses",
+      "description": "A declared connector."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:open-meteo-weather",
+      "predicate": "Uses",
+      "description": "A declared connector."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:celestrak-orbital-elements",
+      "predicate": "Uses",
+      "description": "A declared connector."
+    },
+    {
+      "source": "concept:foundations",
+      "target": "cap:world-model",
+      "predicate": "Extends",
+      "description": "Foundations frame the world model."
+    },
+    {
+      "source": "concept:foundations",
+      "target": "machine:kernel",
+      "predicate": "Extends",
+      "description": "Structural invariants across substrates."
+    },
+    {
+      "source": "interface:ribbon",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "The world model is reachable through this interface."
+    },
+    {
+      "source": "interface:overlay",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "The world model is reachable through this interface."
+    },
+    {
+      "source": "interface:paper",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "The world model is reachable through this interface."
+    },
+    {
+      "source": "interface:field",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "The world model is reachable through this interface."
+    },
+    {
+      "source": "interface:world",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "The world model is reachable through this interface."
+    },
+    {
+      "source": "machine:chronos",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:topos",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:soma",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:kinesis",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:chroma",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:krisis",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:pathos",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:polis",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:plutos",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:erosp",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:erosa",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:harmony",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:euclid",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:empedocles",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:elenchus",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:lex",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:techne",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:oee",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "machine:semiotic_grid",
+      "target": "machine:kernel",
+      "predicate": "Belongs to",
+      "description": "A reducer in the machine catalogue over one kernel."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:usgs-earthquakes",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:gdacs-events",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:open-meteo-weather",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:ecb-foreign-exchange",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:world-bank",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:sec-edgar",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:noaa-swpc",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:crossref",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:celestrak-orbital-elements",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:eurostat",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:openfda",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:un-comtrade",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:gleif",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:pubmed",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "media:trailer",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:flythrough",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:physical-loop",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:spreadsheets",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:hello-earth",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:neon",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:technical-demo",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:vertical",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:launch-x",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:theatre",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:gate-demo",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:apex",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "media:self-demo",
+      "target": "release:computer-1.11.4",
+      "predicate": "Demonstrates",
+      "description": "A recording bundled with the release."
+    },
+    {
+      "source": "cap:aphrodite",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "The world model is reachable through this interface."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "cap:n8n-integration",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:opencode",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:hermes",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:n8n",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "cap:ingestion",
+      "target": "integration:replant",
+      "predicate": "Uses",
+      "description": "A declared connector in the registry."
+    },
+    {
+      "source": "release:computer-1.11.4",
+      "target": "evidence:limits",
+      "predicate": "Supported by",
+      "description": "The release states its own limits."
+    },
+    {
+      "source": "release:computer-1.11.6",
+      "target": "cap:atlas-v2",
+      "predicate": "Demonstrates",
+      "description": "Atlas v2 available in Prometheus branch."
+    },
+    {
+      "source": "release:computer-1.11.6",
+      "target": "cap:aphrodite",
+      "predicate": "Demonstrates",
+      "description": "Aphrodite interface in Prometheus branch."
+    },
+    {
+      "source": "release:computer-1.11.6",
+      "target": "cap:continuum",
+      "predicate": "Demonstrates",
+      "description": "Continuum semantic navigation in Prometheus branch."
+    },
+    {
+      "source": "cap:atlas-v2",
+      "target": "cap:world-model",
+      "predicate": "Extends",
+      "description": "Atlas v2 extends the world model to civilization."
+    },
+    {
+      "source": "cap:aphrodite",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "Aphrodite is a window on the world."
+    },
+    {
+      "source": "cap:continuum",
+      "target": "cap:world-model",
+      "predicate": "Depends on",
+      "description": "Continuum navigates the world model."
+    },
+    {
+      "source": "cap:n8n-integration",
+      "target": "cap:mcp",
+      "predicate": "Uses",
+      "description": "n8n node uses MCP tools."
+    },
+    {
+      "source": "cap:agora",
+      "target": "cap:world-model",
+      "predicate": "Depends on",
+      "description": "Agora builds on the world model."
+    },
+    {
+      "source": "cap:agora",
+      "target": "cap:context",
+      "predicate": "Uses",
+      "description": "Agora compiles context for opportunities."
+    },
+    {
+      "source": "solution:excel",
+      "target": "cap:world-model",
+      "predicate": "Demonstrates",
+      "description": "Excel discrepancies demonstrated through world model."
+    },
+    {
+      "source": "solution:agent-verification",
+      "target": "cap:verification",
+      "predicate": "Demonstrates",
+      "description": "Agent verification through the verification ladder."
+    },
+    {
+      "source": "solution:codebase-map",
+      "target": "cap:context",
+      "predicate": "Demonstrates",
+      "description": "Codebase mapping through context compilation."
+    },
+    {
+      "source": "solution:industrial",
+      "target": "cap:world-model",
+      "predicate": "Demonstrates",
+      "description": "Industrial intelligence through world model."
+    },
+    {
+      "source": "solution:local-ai",
+      "target": "cap:authority",
+      "predicate": "Depends on",
+      "description": "Offline AI relies on authority model."
+    },
+    {
+      "source": "solution:workflow-replay",
+      "target": "cap:verification",
+      "predicate": "Demonstrates",
+      "description": "Workflow replay through verification."
+    },
+    {
+      "source": "solution:procurement",
+      "target": "cap:agora",
+      "predicate": "Depends on",
+      "description": "Procurement builds on Agora."
+    },
+    {
+      "source": "integration:opencode",
+      "target": "cap:mcp",
+      "predicate": "Uses",
+      "description": "OpenCode uses MCP."
+    },
+    {
+      "source": "integration:hermes",
+      "target": "cap:mcp",
+      "predicate": "Uses",
+      "description": "Hermes uses MCP."
+    },
+    {
+      "source": "integration:n8n",
+      "target": "cap:mcp",
+      "predicate": "Uses",
+      "description": "n8n uses MCP."
+    },
+    {
+      "source": "integration:replant",
+      "target": "cap:mcp",
+      "predicate": "Uses",
+      "description": "Replant uses MCP."
+    },
+    {
+      "source": "world:atlas",
+      "target": "cap:atlas-v2",
+      "predicate": "Demonstrates",
+      "description": "World Atlas demonstrates Atlas v2."
+    },
+    {
+      "source": "world:agora",
+      "target": "cap:agora",
+      "predicate": "Demonstrates",
+      "description": "World Agora demonstrates economic intelligence."
+    },
+    {
+      "source": "contact:me",
+      "target": "cap:world-model",
+      "predicate": "Available through",
+      "description": "Contact the creator of the world model."
+    },
+    {
+      "source": "product:context-mcp",
+      "target": "cap:mcp",
+      "predicate": "Implements",
+      "description": "Context MCP implements the MCP tool surface."
+    },
+    {
+      "source": "product:replant",
+      "target": "cap:mcp",
+      "predicate": "Uses",
+      "description": "Replant uses MCP for agent skills."
+    },
+    {
+      "source": "product:industrial-audit",
+      "target": "cap:world-model",
+      "predicate": "Demonstrates",
+      "description": "Industrial audit demonstrates world model."
+    },
+    {
+      "source": "product:atlas",
+      "target": "cap:atlas-v2",
+      "predicate": "Implements",
+      "description": "Atlas product implements Atlas v2."
+    },
+    {
+      "source": "product:sdk",
+      "target": "cap:world-model",
+      "predicate": "Extends",
+      "description": "SDK extends the world model."
+    }
+  ],
+  "sources": {
+    "readme": {
+      "label": "physis-computer README (v1.11.4, 26 Dec 2026)",
+      "url": "https://github.com/ilPez00/physis-computer"
+    },
+    "demo": {
+      "label": "physis-computer docs/demo recordings",
+      "url": "https://github.com/ilPez00/physis-computer/tree/main/docs/demo"
+    },
+    "config": {
+      "label": "CONFIGURATION.md",
+      "url": "https://github.com/ilPez00/physis-computer/blob/main/CONFIGURATION.md"
+    },
+    "quickstart": {
+      "label": "QUICKSTART.md",
+      "url": "https://github.com/ilPez00/physis-computer/blob/main/QUICKSTART.md"
+    },
+    "requirements": {
+      "label": "REQUIREMENTS.md",
+      "url": "https://github.com/ilPez00/physis-computer/blob/main/REQUIREMENTS.md"
+    },
+    "changelog": {
+      "label": "docs/CHANGELOG.md",
+      "url": "https://github.com/ilPez00/physis-computer/blob/main/docs/CHANGELOG.md"
+    },
+    "releases": {
+      "label": "Release v1.11.4",
+      "url": "https://github.com/ilPez00/physis-computer/releases/tag/v1.11.4"
+    },
+    "mcp": {
+      "label": "docs/MCP_SURFACE.md (physis-next, private)",
+      "url": "https://github.com/ilPez00/physis-next/blob/main/docs/MCP_SURFACE.md"
+    },
+    "accept": {
+      "label": "GUI_ACCEPTANCE_RESULTS.json (physis-next, private)",
+      "url": "https://github.com/ilPez00/physis-next"
+    },
+    "downloads": {
+      "label": "praxisweb.xyz/downloads/physis",
+      "url": "https://praxisweb.xyz/downloads/physis/"
+    },
+    "site": {
+      "label": "praxisweb.xyz/physis",
+      "url": "https://praxisweb.xyz/physis"
+    }
+  }
+}
