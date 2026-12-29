@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ilpez00.github.io/physis-site/sitemap.xml

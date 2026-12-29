@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replant — n8n Workflow Audit</title>
+<style>
+  :root { --bg:#0b0b12; --panel:#14141f; --line:#2a2a3a; --violet:#8b7cff; --gold:#d8b45a; --text:#e9e9f2; --muted:#9a9ab0; --good:#5fd39a; --warn:#e0b35a; --bad:#e07b7b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font:15px/1.45 ui-sans-serif,system-ui,sans-serif; min-height:100vh; }
+  main { max-width:900px; margin:0 auto; padding:40px 20px; }
+  h1 { font-size:28px; margin-bottom:8px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; margin:16px 0; }
+  .drop-zone { border:2px dashed var(--line); border-radius:12px; padding:40px; text-align:center; cursor:pointer; transition:border-color .2s; }
+  .drop-zone:hover { border-color:var(--violet); }
+  .drop-zone.dragover { border-color:var(--gold); background:rgba(216,180,90,.05); }
+  .btn { background:var(--violet); color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:14px; }
+  .btn:hover { opacity:.9; }
+  .finding { border-left:3px solid var(--line); padding:12px 16px; margin:8px 0; border-radius:0 8px 8px 0; }
+  .finding.critical { border-color:var(--bad); }
+  .finding.high { border-color:#e0907b; }
+  .finding.medium { border-color:var(--warn); }
+  .finding.low { border-color:var(--muted); }
+  .score { font-size:48px; font-weight:700; }
+  .score.good { color:var(--good); }
+  .score.warn { color:var(--warn); }
+  .score.bad { color:var(--bad); }
+  textarea { width:100%; height:200px; background:var(--panel); border:1px solid var(--line); border-radius:8px; color:var(--text); padding:12px; font:13px/1.4 monospace; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Replant — n8n Workflow Audit</h1>
+  <p class="muted">Free workflow audit. Paste or upload your n8n workflow export (JSON).</p>
+
+  <div class="card">
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <p>Drop n8n workflow JSON here, or click to select</p>
+      <input type="file" id="fileInput" accept=".json" class="hidden">
+    </div>
+    <p style="text-align:center;margin:12px 0;color:var(--muted)">or paste JSON below</p>
+    <textarea id="jsonInput" placeholder='{"name": "My Workflow", "nodes": [...], "connections": {...}}'></textarea>
+    <button class="btn" onclick="auditWorkflow()" style="margin-top:12px">Audit Workflow</button>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="card" style="text-align:center">
+      <div class="score" id="score">0</div>
+      <p class="muted">Overall score / 100</p>
+      <p id="summary" style="margin-top:8px"></p>
+    </div>
+    <div id="findings"></div>
+    <div class="card" style="margin-top:20px">
+      <h3>Next steps</h3>
+      <p class="muted">Free report complete. For advanced audit + implementation assistance:</p>
+      <p style="margin-top:8px"><a href="https://praxisweb.xyz/me" style="color:var(--violet)">Contact Giovanni Pezzin →</a></p>
+      <p class="muted" style="margin-top:10px;font-size:12px">Static local audit of an exported workflow JSON. No upload, no credentials, no live n8n connection.</p>
+    </div>
+  </div>
+</main>
+
+<script>
+function auditWorkflow() {
+  let wf;
+  try {
+    wf = JSON.parse(document.getElementById('jsonInput').value);
+  } catch (e) {
+    alert('Invalid JSON: ' + e.message);
+    return;
+  }
+  if (!wf.nodes) { alert('Workflow must have a "nodes" array'); return; }
+
+  const findings = [];
+  const nodes = wf.nodes || [];
+  const connections = wf.connections || {};
+  const activeNodes = nodes.filter(n => !n.disabled);
+
+  // Check 1: Error handling
+  const hasErrorHandler = nodes.some(n =>
+    (n.name + (n.type || '')).toLowerCase().includes('error')
+  );
+  if (!hasErrorHandler) {
+    findings.push({ id: 'NO-ERROR-HANDLER', severity: 'high', category: 'reliability',
+      title: 'No error handler node found',
+      detail: 'Workflow has no error handling. Failed executions will silently fail.',
+      recommendation: 'Add an Error Trigger node and route errors to a notification channel.' });
+  }
+
+  // Check 2: Webhook security
+  const webhooks = nodes.filter(n => (n.type || '').toLowerCase().includes('webhook'));
+  for (const wn of webhooks) {
+    const auth = (wn.parameters || {}).authentication || 'none';
+    if (auth === 'none') {
+      findings.push({ id: 'WEBHOOK-NO-AUTH', severity: 'high', category: 'security',
+        title: `Webhook '${wn.name}' has no authentication`,
+        detail: 'Unauthenticated webhook can be triggered by anyone.',
+        recommendation: 'Enable header auth or basic auth on webhook nodes.' });
+    }
+  }
+
+  // Check 3: HTTP retries
+  const httpNodes = nodes.filter(n => (n.type || '').toLowerCase().includes('http') || (n.type || '').toLowerCase().includes('request'));
+  const hasRetry = httpNodes.some(n => (n.parameters || {}).options?.retry);
+  if (httpNodes.length && !hasRetry) {
+    findings.push({ id: 'NO-RETRY', severity: 'medium', category: 'reliability',
+      title: 'HTTP requests without retry configuration',
+      detail: `${httpNodes.length} HTTP node(s) found without retry configuration.`,
+      recommendation: 'Enable retry on transient failures (429, 500, 502, 503).' });
+  }
+
+  // Check 4: Orphan nodes
+  const connected = new Set();
+  for (const [src, conns] of Object.entries(connections)) {
+    connected.add(src);
+    for (const outputs of (conns.main || [])) {
+      for (const c of outputs) connected.add(c.node);
+    }
+  }
+  const orphans = nodes.filter(n => !connected.has(n.name) && !n.disabled).map(n => n.name);
+  if (orphans.length) {
+    findings.push({ id: 'ORPHAN-NODES', severity: 'medium', category: 'structure',
+      title: `${orphans.length} orphaned node(s)`,
+      detail: `Nodes not connected: ${orphans.slice(0,5).join(', ')}`,
+      recommendation: 'Connect or remove orphaned nodes.' });
+  }
+
+  // Check 5: Large workflow
+  if (activeNodes.length > 10) {
+    findings.push({ id: 'MANY-NODES', severity: 'low', category: 'complexity',
+      title: `Large workflow: ${activeNodes.length} active nodes`,
+      detail: 'Large workflows are harder to maintain and debug.',
+      recommendation: 'Consider splitting into sub-workflows.' });
+  }
+
+  // Check 6: No timeout on HTTP
+  for (const n of httpNodes) {
+    if (!(n.parameters || {}).options?.timeout) {
+      findings.push({ id: 'NO-TIMEOUT', severity: 'low', category: 'reliability',
+        title: `HTTP node '${n.name}' has no timeout`,
+        detail: 'Missing timeout can cause hanging executions.',
+        recommendation: 'Set a reasonable timeout (30s default).' });
+      break;
+    }
+  }
+
+  // Score
+  const sevWeight = { critical: 25, high: 15, medium: 10, low: 5 };
+  const penalty = findings.reduce((s, f) => s + (sevWeight[f.severity] || 0), 0);
+  const score = Math.max(0, 100 - penalty);
+
+  // Render
+  const scoreEl = document.getElementById('score');
+  scoreEl.textContent = score;
+  scoreEl.className = 'score ' + (score >= 80 ? 'good' : score >= 50 ? 'warn' : 'bad');
+
+  document.getElementById('summary').textContent =
+    `${nodes.length} nodes (${activeNodes.length} active), ${Object.keys(connections).length} connections, ${findings.length} findings`;
+
+  const findingsEl = document.getElementById('findings');
+  findingsEl.innerHTML = findings.map(f =>
+    `<div class="finding ${f.severity}">
+      <strong>[${f.severity.toUpperCase()}] ${f.title}</strong>
+      <p style="margin:4px 0;color:var(--muted)">${f.detail}</p>
+      <p style="font-size:13px;color:var(--violet)">→ ${f.recommendation}</p>
+    </div>`
+  ).join('') || '<div class="card" style="text-align:center;color:var(--good)">No issues found. Workflow looks clean.</div>';
+
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Drag and drop
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault();
+  dz.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = ev => { document.getElementById('jsonInput').value = ev.target.result; };
+    reader.readAsText(file);
+  }
+});
+document.getElementById('fileInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = ev => { document.getElementById('jsonInput').value = ev.target.result; };
+    reader.readAsText(file);
+  }
+});
+</script>
+</body>
+</html>
