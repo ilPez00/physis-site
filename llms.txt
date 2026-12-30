@@ -1,12 +1,13 @@
 # Physis
 Physis is a computer for typed worlds: deterministic, local-first, evidence-carrying reasoning over code/world models.
 
-## Canonical public site (GitHub Pages mount)
+## Independent public site (GitHub Pages mount)
 - Home: https://ilpez00.github.io/physis-site/
 - Download (latest): https://ilpez00.github.io/physis-site/download/
 - Docs: https://ilpez00.github.io/physis-site/docs/
 - Products: https://ilpez00.github.io/physis-site/products/
 - Replant product: https://ilpez00.github.io/physis-site/products/replant/
+- Free browser audit: https://ilpez00.github.io/physis-site/tools/replant-audit/
 - Contact: https://ilpez00.github.io/physis-site/contact/
 
 ## Latest verified release
@@ -16,7 +17,6 @@ Physis is a computer for typed worlds: deterministic, local-first, evidence-carr
 - Windows x86_64: https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-windows-x86_64.zip
 - SHA256 (linux): c09f5e1b9a116a0047f535018bd116b819841034a450b8184e189ec3ff305e38
 - SHA256 (windows): da6cf6ab14aaf42420d383e57407d405ce3df8de11eecf247885a9802464c1d0
-- Note: release SHA256SUMS.txt asset was not present at time of verification.
 
 ## Direct contact
 - gio@praxisweb.xyz
@@ -27,3 +27,8 @@ Physis is a computer for typed worlds: deterministic, local-first, evidence-carr
 - Worlds: https://ilpez00.github.io/physis-site/worlds/
 - Interfaces: https://ilpez00.github.io/physis-site/interfaces/
 - Media: https://ilpez00.github.io/physis-site/media/
+- Capability registry: https://ilpez00.github.io/physis-site/registry.json
+- Sitemap: https://ilpez00.github.io/physis-site/sitemap.xml
+- Stated limits: https://ilpez00.github.io/physis-site/evidence/limits/
+
+Site capability status varies by source revision. D0 cost gate failed; no general token-savings claim. The browser audit is a static preflight, not a workflow execution or proof of replay safety.
