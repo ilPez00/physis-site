@@ -51,13 +51,21 @@
   </div>
 </div>
 <main id="main"><section class="wrap">
-    <p class="eyebrow">Download</p><h1 style="font-size:var(--step-3)">Physis Computer v1.11.4</h1>
-    <p class="dim" style="max-width:64ch;margin-top:var(--s-4)">Released 26 December 2026. Free binary distribution; the engine source is the commercial product. Offline by default: no account, no network, no model.</p>
+    <p class="eyebrow">Download</p><h1 style="font-size:var(--step-3)">Physis Computer v1.11.6</h1>
+    <p class="dim" style="max-width:64ch;margin-top:var(--s-4)">Released 28 December 2026. Free binary distribution. Core local tasks need no account, network or model.</p>
     <div class="grid cols-2" style="margin-top:var(--s-6)">
-      <div class="card"><h3 style="font-size:var(--step-1)">Linux x86_64</h3><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-linux-x86_64.tar.gz" rel="noopener">Download</a></p><p class="dim mono" style="margin-top:.8rem;font-size:.7rem;word-break:break-all">sha256 14c98c56a4359e4681d232a46c84a6bd5c83c00b840538d0a35c126dfbe2fe96</p></div><div class="card"><h3 style="font-size:var(--step-1)">Windows x86_64</h3><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.4/physis-1.11.4-windows-x86_64.zip" rel="noopener">Download</a></p><p class="dim mono" style="margin-top:.8rem;font-size:.7rem;word-break:break-all">sha256 3a452dc02917c4ae87dbd68dd5cf44ca9ac94c831785e444c97bb6c6249c7395</p></div>
+      <div class="card"><h3 style="font-size:var(--step-1)">Linux x86_64</h3><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-linux-x86_64.tar.gz" rel="noopener">Download</a></p><p class="dim mono" style="margin-top:.8rem;font-size:.7rem;word-break:break-all">sha256 c09f5e1b9a116a0047f535018bd116b819841034a450b8184e189ec3ff305e38</p></div><div class="card"><h3 style="font-size:var(--step-1)">Windows x86_64</h3><p style="margin-top:.6rem"><a class="btn gold" href="https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-windows-x86_64.zip" rel="noopener">Download</a></p><p class="dim mono" style="margin-top:.8rem;font-size:.7rem;word-break:break-all">sha256 da6cf6ab14aaf42420d383e57407d405ce3df8de11eecf247885a9802464c1d0</p></div>
     </div>
-    <h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Install</h2>
-    <div class="card" style="margin-top:var(--s-4)"><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">tar -xzf physis-1.11.4-linux-x86_64.tar.gz &amp;&amp; cd physis-1.11.4-linux-x86_64</code><button class="badge" data-copy="tar -xzf physis-1.11.4-linux-x86_64.tar.gz &amp;&amp; cd physis-1.11.4-linux-x86_64" style="cursor:pointer">copy</button></div><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">sha256sum -c SHA256SUMS.txt</code><button class="badge" data-copy="sha256sum -c SHA256SUMS.txt" style="cursor:pointer">copy</button></div><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">./install.sh            # → ~/.local/bin (or: ./install.sh /usr/local/bin)</code><button class="badge" data-copy="./install.sh            # → ~/.local/bin (or: ./install.sh /usr/local/bin)" style="cursor:pointer">copy</button></div><div style="display:flex;justify-content:space-between;gap:1rem;padding:.35rem 0;border-bottom:1px solid var(--line)"><code class="mono" style="font-size:.82rem">physis demo             # 7 stages: observe → act → re-observe → verify</code><button class="badge" data-copy="physis demo             # 7 stages: observe → act → re-observe → verify" style="cursor:pointer">copy</button></div></div>
+    <h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Install on Linux</h2>
+    <p class="dim" style="margin-top:var(--s-4);max-width:64ch">From the download directory, extract the archive and run the installer. It checks the bundled file manifest before copying to <code>~/.local/bin</code>.</p>
+    <div class="card" style="margin-top:var(--s-4)">
+      <pre class="mono" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem">tar -xzf physis-1.11.6-linux-x86_64.tar.gz
+cd physis-1.11.6-linux-x86_64
+./install.sh
+~/.local/bin/physis --version</pre>
+      <button class="badge" data-copy="tar -xzf physis-1.11.6-linux-x86_64.tar.gz &amp;&amp; cd physis-1.11.6-linux-x86_64 &amp;&amp; ./install.sh &amp;&amp; ~/.local/bin/physis --version" style="cursor:pointer;margin-top:.8rem">Copy Linux install command</button>
+    </div>
+    <p class="dim" style="margin-top:var(--s-4);max-width:64ch">Try <code>~/.local/bin/physis demo</code> on a synthetic repository. The demo's Rust project tests need Cargo and a C linker. For Windows, follow the <a class="g" href="https://github.com/ilPez00/physis-computer/releases/tag/v1.11.6">release instructions</a>.</p>
     <h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Agent setup (MCP)</h2>
     <div class="card" style="margin-top:var(--s-4)"><pre class="mono" style="margin:0;white-space:pre-wrap;font-size:.8rem;color:var(--fg)">{ &quot;mcpServers&quot;: { &quot;physis&quot;: { &quot;command&quot;: &quot;/abs/path/to/physis&quot;, &quot;args&quot;: [&quot;serve&quot;, &quot;--stdio&quot;, &quot;--path&quot;, &quot;/abs/path/to/world&quot;] } } }</pre><div style="margin-top:.8rem"><button class="badge" data-copy="{ &quot;mcpServers&quot;: { &quot;physis&quot;: { &quot;command&quot;: &quot;/abs/path/to/physis&quot;, &quot;args&quot;: [&quot;serve&quot;, &quot;--stdio&quot;, &quot;--path&quot;, &quot;/abs/path/to/world&quot;] } } }" style="cursor:pointer">copy</button></div></div>
     <h2 style="font-size:var(--step-2);margin-top:var(--s-7)">Requirements &amp; limits</h2>
@@ -67,8 +75,8 @@
   </section></main>
 <button class="minimap" data-minimap aria-label="Site graph minimap">◆ site graph<span></span></button>
 <footer class="site"><div class="wrap row">
-  <span>Physis — a computer for typed worlds. <span class="dim">v1.11.4 · 26 December 2026.</span></span>
-  <span><a class="g" href="https://github.com/ilPez00/physis-computer" rel="noopener">physis-computer</a> · <a class="g" href="/physis-site/docs/">docs</a> · <a class="g" href="/physis-site/download/">download</a></span>
+  <span>Physis — a computer for typed worlds. <span class="dim">v1.11.6 · 28 December 2026.</span></span>
+  <span><a class="g" href="https://github.com/ilPez00/physis-computer" rel="noopener">physis-computer</a> · <a class="g" href="/physis-site/docs/">docs</a> · <a class="g" href="/physis-site/download/">download</a> · <a class="g" href="mailto:gio@praxisweb.xyz">gio@praxisweb.xyz</a></span>
 </div></footer>
 <div class="cp" data-cp aria-hidden="true"><div class="box" role="dialog" aria-label="Command palette">
   <input type="search" data-cp-input placeholder="Search capabilities, interfaces, machines, worlds…" aria-label="Search"/>

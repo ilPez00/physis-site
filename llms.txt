@@ -1,113 +1,34 @@
 # Physis
+Physis is a computer for typed worlds: deterministic, local-first, evidence-carrying reasoning over code/world models.
 
-> Physis is a local engine for typed worlds: observe code into files/symbols/relations/revisions, compile budgeted context with receipts, verify before/after changes. Local-first, deterministic, abstains rather than guesses. Not an LLM, not SaaS by default. No token-savings claim; D0 cost gate failed.
+## Independent public site (GitHub Pages mount)
+- Home: https://ilpez00.github.io/physis-site/
+- Download (latest): https://ilpez00.github.io/physis-site/download/
+- Docs: https://ilpez00.github.io/physis-site/docs/
+- Products: https://ilpez00.github.io/physis-site/products/
+- Replant product: https://ilpez00.github.io/physis-site/products/replant/
+- Free browser audit: https://ilpez00.github.io/physis-site/tools/replant-audit/
+- Contact: https://ilpez00.github.io/physis-site/contact/
 
-Downloadable distribution: v1.11.6 (28 December 2026). Current tagged distribution is shown separately from immutable earlier release history.
+## Latest verified release
+- Physis Computer v1.11.6 (28 December 2026)
+- Release page: https://github.com/ilPez00/physis-computer/releases/tag/v1.11.6
+- Linux x86_64: https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-linux-x86_64.tar.gz
+- Windows x86_64: https://github.com/ilPez00/physis-computer/releases/download/v1.11.6/physis-1.11.6-windows-x86_64.zip
+- SHA256 (linux): c09f5e1b9a116a0047f535018bd116b819841034a450b8184e189ec3ff305e38
+- SHA256 (windows): da6cf6ab14aaf42420d383e57407d405ce3df8de11eecf247885a9802464c1d0
 
-## Start here
-- [Home](/physis/)
-- [Explorer — all 91 nodes, searchable](/physis/explorer/)
-- [Atlas — interactive graph](/physis/atlas/)
-- [Docs](/physis/docs/)
-- [Download](/physis/download/)
-- [Status snapshot](/physis/status/)
+## Direct contact
+- gio@praxisweb.xyz
 
-## Machine-readable
-- [registry.json](/physis/registry.json) — generated 2026-12-30T11:47:00.101Z, 91 nodes, 99 typed edges, sources.
-- [sitemap.xml](/physis/sitemap.xml)
+## Key pages
+- Atlas: https://ilpez00.github.io/physis-site/atlas/
+- Explorer: https://ilpez00.github.io/physis-site/explorer/
+- Worlds: https://ilpez00.github.io/physis-site/worlds/
+- Interfaces: https://ilpez00.github.io/physis-site/interfaces/
+- Media: https://ilpez00.github.io/physis-site/media/
+- Capability registry: https://ilpez00.github.io/physis-site/registry.json
+- Sitemap: https://ilpez00.github.io/physis-site/sitemap.xml
+- Stated limits: https://ilpez00.github.io/physis-site/evidence/limits/
 
-## How to read claims
-Every node carries a status: demonstrated / implemented / verified / experimental / roadmap / repo-reported. "Repo-reported" means upstream states it (not independently verified here). The globe mixes labelled live feeds (USGS, Open-Meteo when reachable) with clearly-marked fictional fixture layers; fixture layers are never presented as live.
-
-## Nodes
-- [Physis Computer v1.11.6](/physis/release/computer-1-11-6/) — verified: Public binary distribution, 28 Dec 2026. Qualified source pin cb1ee4b90a31120e8bda17c81e9b8c20ab203264, tag v1.11.6.
-- [Version skew: distribution history](/physis/evidence/version-skew/) — repo: The current distribution is v1.11.6. Earlier v1.11.4 records are immutable history; the source-ahead v1.11.5 note is superseded by the tagged v1.11.6 distribution.
-- [What is and is not qualified](/physis/evidence/qualification/) — verified: Guarded CI 22/22 and provenance PASS (upstream-reported for v1.11.6); Linux archive hash rechecked locally — and the honest gaps.
-- [Stated limits](/physis/evidence/limits/) — verified: Lexical embedder, conservative callers, no model in the binary, tok is not a bill.
-- [Typed world model](/physis/capability/world-model/) — implemented: One typed representation of objects, relationships, rules, evidence and change.
-- [Observe](/physis/primitive/observe/) — implemented: Build the world from source: files, symbols, relations, revisions.
-- [Provenance & evidence](/physis/capability/provenance/) — implemented: Every object carries where it came from; selections carry receipts.
-- [Revisions, history & replay](/physis/capability/revisions/) — implemented: A world has revisions; a re-observe diffs the previous snapshot.
-- [Deterministic reasoning](/physis/capability/reasoning/) — implemented: Structural reasoning and dependency propagation without a model.
-- [Abstention](/physis/capability/abstention/) — verified: The machine says “I don’t know” instead of guessing.
-- [Verification ladder](/physis/capability/verification/) — implemented: preview → approve → execute → verify, with a fail-closed check ladder.
-- [Context compilation](/physis/capability/context-compilation/) — implemented: Bounded context under a budget, with a selection receipt.
-- [MCP](/physis/technology/mcp/) — implemented: 234 tools defined, 232 advertised; a tiered surface for agents.
-- [Authority & approval](/physis/capability/authority/) — implemented: Tool and model output are advisory; mutations need preview, approval and verification.
-- [Agent loop](/physis/workflow/agent-loop/) — implemented: observe → query/context → propose → approve → act → verify, for any harness.
-- [Ingestion layers](/physis/capability/ingestion/) — repo: 22 declared layers: 16 remote connectors + file/table/mail/pdf/auto + platform catalog.
-- [Native desktop](/physis/interface/desktop/) — implemented: physis-gui — the world in a window; 39 tabs over one snapshot.
-- [Ribbon workbench](/physis/interface/ribbon-workbench/) — implemented: physis-gui --workbench — a ribbon layout over the same world.
-- [Terminal HUD](/physis/interface/hud/) — implemented: physis-hud — a terminal workbench, 35 tabs.
-- [Browser faces](/physis/interface/browser/) — implemented: physis serve --http — 19 routes over one world.
-- [Overlay](/physis/interface/overlay/) — implemented: physis-overlay — an ambient view over the world.
-- [Paper](/physis/interface/paper/) — implemented: physis-gui --paper — a printable view of the same world.
-- [Field](/physis/interface/field/) — implemented: physis-field — a field interface binary.
-- [CLI](/physis/interface/cli/) — implemented: physis — observe, query, context, act, demo, q, export, flows, path, processes, review, wiki.
-- [MCP server](/physis/interface/mcp/) — implemented: physis serve --stdio — the agent surface.
-- [Platform server](/physis/interface/platform-server/) — implemented: physis-platform-server — the ninth binary, optional.
-- [physis-world](/physis/interface/world/) — implemented: physis-world — a world binary in the distribution.
-- [Kernel](/physis/concept/kernel/) — implemented: One kernel; machines are pure reducers over it.
-- [chronos](/physis/machine/chronos/) — repo: temporal ordering across revisions
-- [topos](/physis/machine/topos/) — repo: structural placement of symbols
-- [soma](/physis/machine/soma/) — repo: the body of the codebase
-- [kinesis](/physis/machine/kinesis/) — repo: motion and execution paths
-- [chroma](/physis/machine/chroma/) — repo: classification of regions
-- [krisis](/physis/machine/krisis/) — repo: decision points and branching
-- [pathos](/physis/machine/pathos/) — repo: affected paths and impact
-- [polis](/physis/machine/polis/) — repo: module and package polity
-- [plutos](/physis/machine/plutos/) — repo: resource and token economy
-- [erosp](/physis/machine/erosp/) — repo: positive coupling
-- [erosa](/physis/machine/erosa/) — repo: negative coupling and friction
-- [harmony](/physis/machine/harmony/) — repo: coherence checks
-- [euclid](/physis/machine/euclid/) — repo: geometric distance structure
-- [empedocles](/physis/machine/empedocles/) — repo: mixture and separation
-- [elenchus](/physis/machine/elenchus/) — repo: cross-examination
-- [lex](/physis/machine/lex/) — repo: rules and governance
-- [techne](/physis/machine/techne/) — repo: craft and patterns
-- [oee](/physis/machine/oee/) — repo: effectiveness and throughput
-- [semiotic_grid](/physis/machine/semiotic-grid/) — repo: signs, meaning and naming
-- [USGS earthquakes](/physis/integration/usgs-earthquakes/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [GDACS events](/physis/integration/gdacs-events/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [Open-Meteo weather](/physis/integration/open-meteo-weather/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [ECB foreign exchange](/physis/integration/ecb-foreign-exchange/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [World Bank](/physis/integration/world-bank/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [SEC EDGAR](/physis/integration/sec-edgar/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [NOAA SWPC](/physis/integration/noaa-swpc/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [Crossref](/physis/integration/crossref/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [CelesTrak orbital elements](/physis/integration/celestrak-orbital-elements/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [Eurostat](/physis/integration/eurostat/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [OpenFDA](/physis/integration/openfda/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [UN Comtrade](/physis/integration/un-comtrade/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [GLEIF](/physis/integration/gleif/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [PubMed](/physis/integration/pubmed/) — repo: Declared in the connector registry. Registry presence is not evidence a live connection passed.
-- [Software engineering world](/physis/world/software-engineering/) — demonstrated: A repository, an agent, a proposed change — and the consequences, checked.
-- [CEO world](/physis/world/ceo/) — roadmap: A fictional company: spreadsheets, departments, costs, revenue, orders, rules and discrepancies.
-- [Legal world](/physis/world/legal/) — roadmap: Documents, events, statements, parties, claims, evidence and contradictions.
-- [Research world](/physis/world/research/) — roadmap: Papers, observations, hypotheses, models, experiments, predictions and contradictions.
-- [Operational world](/physis/world/operational/) — roadmap: A synthetic facility: machines, dependencies, services, sensors and operating rules.
-- [Personal computer world](/physis/world/personal/) — roadmap: One person: documents, projects, tasks, calendar events, notes and agents.
-- [World Operator (simulation)](/physis/world/world-operator/) — experimental: An interactive simulated world: select an entity, act, advance the clock, scrub history. Fictional data.
-- [WorldLab 3D (prototype)](/physis/world/worldlab-3d/) — experimental: A 3D-first factory prototype: orbit, select, inspect, toggle an exploded view.
-- [Launch trailer](/physis/media/launch-trailer/) — demonstrated: physis-launch-trailer.mp4 — 24s product trailer.
-- [World flythrough](/physis/media/world-flythrough/) — demonstrated: physis-world-flythrough.mp4 — 12s worldspace flythrough.
-- [Physical loop](/physis/media/physical-loop/) — demonstrated: physis-physical-loop.mp4 — 13s physical-loop demonstration.
-- [Spreadsheets demo](/physis/media/spreadsheets/) — demonstrated: physis-spreadsheets-demo.mp4 — 27s spreadsheet companion workflow.
-- [From hello world to living Earth](/physis/media/hello-world-to-living-earth/) — demonstrated: from-hello-world-to-living-earth.gif — typed-world evolution.
-- [Neon typed world model evolution](/physis/media/neon-evolution/) — demonstrated: neon-typed-world-model-evolution.gif — world-model evolution visual.
-- [Technical demonstration](/physis/media/technical-demo/) — demonstrated: physis-technical-demo.mp4 — 150s full technical demonstration.
-- [Vertical launch cut](/physis/media/launch-vertical/) — demonstrated: physis-launch-vertical.mp4 — 42s vertical cut.
-- [Launch cut (X format)](/physis/media/launch-x/) — demonstrated: physis-launch-x.mp4 — 42s X-format cut.
-- [Theatre / geography ribbon](/physis/media/theatre/) — demonstrated: theatre.mp4 — 16s theatre/geography ribbon capture.
-- [The agent said it was done. Physis checked.](/physis/media/gate-demo/) — repo: A 72-second recorded run: a claim sealed before the edit, a missed call site caught by pre-written tests, a receipted refusal, a repair.
-- [PHYSIS APEX concept film](/physis/media/apex/) — demonstrated: A 24s concept film: from information to reality.
-- [Source-backed code investigation](/physis/media/self-demo/) — demonstrated: A coding agent explores a Rust repository, inspects one symbol, compiles a bounded packet, re-observes after an edit.
-- [Akamai demo run](/physis/media/akamai-demo/) — demonstrated: akamai-demo.mp4 — nine-step smoke run including an abstention.
-- [Demo cut (30s)](/physis/media/demo-30s/) — demonstrated: physis-demo-30s.mp4 — short demo cut.
-- [Demo cut (90s)](/physis/media/demo-90s/) — demonstrated: physis-demo-90s.mp4 — longer demo cut.
-- [Globe capture](/physis/media/globe-capture/) — demonstrated: globe.png — theatre globe projection capture.
-- [Map capture](/physis/media/map-capture/) — demonstrated: map.png — theatre flat-map capture.
-- [Isometric capture](/physis/media/isometric-capture/) — demonstrated: isometric.png — theatre isometric capture.
-- [Source catalogue](/physis/media/source-catalogue/) — demonstrated: sources.png — connector source catalogue capture.
-- [Geographic & operational intelligence](/physis/capability/globe/) — repo: A globe with selectable layers, projections and a timeline.
-- [Foundations](/physis/concept/foundations/) — roadmap: Typed worlds, ontology, cybernetics, truth maintenance, structural invariants.
+Site capability status varies by source revision. D0 cost gate failed; no general token-savings claim. The browser audit is a static preflight, not a workflow execution or proof of replay safety.

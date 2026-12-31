@@ -12,10 +12,10 @@
   h1 { font-size:28px; margin-bottom:8px; }
   .muted { color:var(--muted); font-size:13px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; margin:16px 0; }
-  .drop-zone { border:2px dashed var(--line); border-radius:12px; padding:40px; text-align:center; cursor:pointer; transition:border-color .2s; }
+  .drop-zone { width:100%; background:transparent; color:inherit; font:inherit; border:2px dashed var(--line); border-radius:12px; padding:28px 16px; text-align:center; cursor:pointer; transition:border-color .2s; }
   .drop-zone:hover { border-color:var(--violet); }
   .drop-zone.dragover { border-color:var(--gold); background:rgba(216,180,90,.05); }
-  .btn { background:var(--violet); color:#fff; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:14px; }
+  .btn { background:var(--violet); color:var(--bg); border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:14px; }
   .btn:hover { opacity:.9; }
   .finding { border-left:3px solid var(--line); padding:12px 16px; margin:8px 0; border-radius:0 8px 8px 0; }
   .finding.critical { border-color:var(--bad); }
@@ -33,29 +33,31 @@
 <body>
 <main>
   <h1>Replant — n8n Workflow Audit</h1>
-  <p class="muted">Free workflow audit. Paste or upload your n8n workflow export (JSON).</p>
+  <p class="muted">Free browser preflight. Open a sanitized n8n export or try the synthetic example. This checks static structure only; it does not measure tokens or certify replay safety.</p>
 
   <div class="card">
-    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
-      <p>Drop n8n workflow JSON here, or click to select</p>
-      <input type="file" id="fileInput" accept=".json" class="hidden">
-    </div>
+    <button type="button" class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <span>Drop n8n workflow JSON here, or click to select</span>
+    </button>
+    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
     <p style="text-align:center;margin:12px 0;color:var(--muted)">or paste JSON below</p>
-    <textarea id="jsonInput" placeholder='{"name": "My Workflow", "nodes": [...], "connections": {...}}'></textarea>
+    <textarea id="jsonInput" aria-label="Sanitized n8n workflow JSON" placeholder='{"name": "My Workflow", "nodes": [...], "connections": {...}}'></textarea>
     <button class="btn" onclick="auditWorkflow()" style="margin-top:12px">Audit Workflow</button>
+    <button class="btn" id="sample" type="button" style="margin-top:12px">Try a synthetic workflow</button>
+    <p id="auditError" role="alert"></p>
   </div>
 
   <div id="results" class="hidden">
     <div class="card" style="text-align:center">
       <div class="score" id="score">0</div>
-      <p class="muted">Overall score / 100</p>
+      <p class="muted">Heuristic score / 100</p>
       <p id="summary" style="margin-top:8px"></p>
     </div>
     <div id="findings"></div>
     <div class="card" style="margin-top:20px">
       <h3>Next steps</h3>
       <p class="muted">Free report complete. For advanced audit + implementation assistance:</p>
-      <p style="margin-top:8px"><a href="https://praxisweb.xyz/me" style="color:var(--violet)">Contact Giovanni Pezzin →</a></p>
+      <p style="margin-top:8px"><a href="mailto:gio@praxisweb.xyz?subject=Replant%20workflow%20assessment" style="color:var(--violet)">Discuss a Replant assessment →</a></p>
       <p class="muted" style="margin-top:10px;font-size:12px">Static local audit of an exported workflow JSON. No upload, no credentials, no live n8n connection.</p>
     </div>
   </div>
@@ -63,14 +65,20 @@
 
 <script>
 function auditWorkflow() {
+  const errorEl = document.getElementById('auditError');
+  errorEl.textContent = '';
+  document.getElementById('results').classList.add('hidden');
   let wf;
   try {
     wf = JSON.parse(document.getElementById('jsonInput').value);
-  } catch (e) {
-    alert('Invalid JSON: ' + e.message);
+  } catch {
+    errorEl.textContent = 'Enter a valid n8n workflow JSON export.';
     return;
   }
-  if (!wf.nodes) { alert('Workflow must have a "nodes" array'); return; }
+  if (!Array.isArray(wf?.nodes) || wf.nodes.some(n => typeof n?.name !== 'string' || typeof n?.type !== 'string')) {
+    errorEl.textContent = 'The export must contain a nodes array with a name and type for each node.';
+    return;
+  }
 
   const findings = [];
   const nodes = wf.nodes || [];
@@ -84,8 +92,8 @@ function auditWorkflow() {
   if (!hasErrorHandler) {
     findings.push({ id: 'NO-ERROR-HANDLER', severity: 'high', category: 'reliability',
       title: 'No error handler node found',
-      detail: 'Workflow has no error handling. Failed executions will silently fail.',
-      recommendation: 'Add an Error Trigger node and route errors to a notification channel.' });
+      detail: 'No error handler detected in this export. The instance may have a separate error workflow.',
+      recommendation: 'Check the workflow settings and configure error notifications where appropriate.' });
   }
 
   // Check 2: Webhook security
@@ -114,8 +122,8 @@ function auditWorkflow() {
   const connected = new Set();
   for (const [src, conns] of Object.entries(connections)) {
     connected.add(src);
-    for (const outputs of (conns.main || [])) {
-      for (const c of outputs) connected.add(c.node);
+    for (const outputs of (Array.isArray(conns?.main) ? conns.main : [])) {
+      if (Array.isArray(outputs)) for (const c of outputs) if (typeof c?.node === 'string') connected.add(c.node);
     }
   }
   const orphans = nodes.filter(n => !connected.has(n.name) && !n.disabled).map(n => n.name);
@@ -159,17 +167,34 @@ function auditWorkflow() {
     `${nodes.length} nodes (${activeNodes.length} active), ${Object.keys(connections).length} connections, ${findings.length} findings`;
 
   const findingsEl = document.getElementById('findings');
-  findingsEl.innerHTML = findings.map(f =>
-    `<div class="finding ${f.severity}">
-      <strong>[${f.severity.toUpperCase()}] ${f.title}</strong>
-      <p style="margin:4px 0;color:var(--muted)">${f.detail}</p>
-      <p style="font-size:13px;color:var(--violet)">→ ${f.recommendation}</p>
-    </div>`
-  ).join('') || '<div class="card" style="text-align:center;color:var(--good)">No issues found. Workflow looks clean.</div>';
+  findingsEl.replaceChildren();
+  for (const f of findings) {
+    const card = document.createElement('div');
+    card.className = `finding ${f.severity}`;
+    const title = document.createElement('strong');
+    title.textContent = `[${f.severity.toUpperCase()}] ${f.title}`;
+    const detail = document.createElement('p');
+    detail.textContent = f.detail;
+    const recommendation = document.createElement('p');
+    recommendation.textContent = `→ ${f.recommendation}`;
+    card.append(title, detail, recommendation);
+    findingsEl.append(card);
+  }
+  if (!findings.length) findingsEl.textContent = 'No flags from these static checks.';
 
   document.getElementById('results').classList.remove('hidden');
   document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
 }
+
+document.getElementById('sample').addEventListener('click', () => {
+  document.getElementById('jsonInput').value = JSON.stringify({
+    name: 'Synthetic ticket intake',
+    nodes: [{ name: 'Receive a ticket', type: 'n8n-nodes-base.webhook' },
+      { name: 'Look up category', type: 'n8n-nodes-base.httpRequest' }],
+    connections: { 'Receive a ticket': { main: [[{ node: 'Look up category' }]] } },
+  }, null, 2);
+  auditWorkflow();
+});
 
 // Drag and drop
 const dz = document.getElementById('dropZone');
